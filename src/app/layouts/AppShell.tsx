@@ -59,7 +59,7 @@ export function AppShell() {
   const setMoreOpen = (open: boolean) => setMoreOpenAt(open ? location.pathname : null)
 
   return (
-    <div className="min-h-dvh bg-bg">
+    <div className="min-h-dvh bg-bg print:bg-white">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:rounded-[var(--radius-sm)] focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-surface"
@@ -69,12 +69,12 @@ export function AppShell() {
 
       <Sidebar />
 
-      <div className="min-w-0 lg:pl-72">
+      <div className="min-w-0 lg:pl-72 print:pl-0">
         <TopBar onOpenMenu={() => setNavOpen(true)} />
 
         <main
           id="main-content"
-          className="mx-auto w-full max-w-[1200px] px-4 pt-5 pb-nav sm:px-6 lg:px-8 lg:pb-12"
+          className="mx-auto w-full max-w-[1200px] px-4 pt-5 pb-nav sm:px-6 lg:px-8 lg:pb-12 print:max-w-none print:p-0"
         >
           {!online && (
             <div className="mb-4 flex items-start gap-2 rounded-[var(--radius-md)] border border-accent/50 bg-accent-soft px-3.5 py-2.5 text-sm font-semibold text-warning">

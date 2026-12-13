@@ -399,7 +399,8 @@ export function SettingsPage() {
               <p className="text-xs font-extrabold text-primary">File siap diimpor: {pendingFileName}</p>
               <p className="mt-0.5 text-[11px] text-text-muted">
                 Dibuat {formatDateTime(pendingBackup.exportedAt)} • {pendingBackup.data.localProfiles.length} profil •{' '}
-                {pendingBackup.data.worksheetSubmissions.length} LKPD • {pendingBackup.data.assessmentAttempts.length} evaluasi
+                {pendingBackup.data.worksheetSubmissions.length} LKPD • {pendingBackup.data.assessmentAttempts.length} evaluasi •{' '}
+                {pendingBackup.data.gameProgress.length} progres game
               </p>
               <fieldset className="mt-2">
                 <legend className="mb-1 text-xs font-bold text-text">Cara impor</legend>

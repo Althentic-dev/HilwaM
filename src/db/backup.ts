@@ -6,7 +6,7 @@ import { formatFileStamp } from '@/lib/dates'
 import { nowIso } from '@/lib/ids'
 import type { BackupFile } from '@/types'
 
-export const BACKUP_SCHEMA_VERSION = 1
+export const BACKUP_SCHEMA_VERSION = 2
 export const MAX_BACKUP_BYTES = 5 * 1024 * 1024
 export const BACKUP_APP_ID = 'petualangan-interaksi-sosial' as const
 
@@ -117,10 +117,23 @@ const settingSchema = z
   })
   .strict()
 
+const gameProgressSchema = z
+  .object({
+    id: idString,
+    profileId: idString,
+    gameKey: z.enum(['wheel', 'detective', 'matching', 'quiz']),
+    bestStars: z.number().min(0).max(3),
+    bestScore: z.number().min(0).max(100),
+    plays: z.number().int().min(1),
+    lastPlayedAt: isoString,
+    updatedAt: isoString,
+  })
+  .strict()
+
 const backupSchema = z
   .object({
     app: z.literal(BACKUP_APP_ID),
-    schemaVersion: z.literal(BACKUP_SCHEMA_VERSION),
+    schemaVersion: z.union([z.literal(1), z.literal(BACKUP_SCHEMA_VERSION)]),
     exportedAt: isoString,
     data: z
       .object({
@@ -130,6 +143,7 @@ const backupSchema = z
         assessmentAttempts: z.array(attemptSchema).max(50000),
         reflections: z.array(reflectionSchema).max(50000),
         appSettings: z.array(settingSchema).max(5000),
+        gameProgress: z.array(gameProgressSchema).max(50000).default([]),
       })
       .strict(),
   })
@@ -137,7 +151,7 @@ const backupSchema = z
 
 export async function buildBackup(database: LearningAppDatabase = db): Promise<BackupFile> {
   return guardDb(async () => {
-    const [localProfiles, learningProgress, worksheetSubmissions, assessmentAttempts, reflections, appSettings] =
+    const [localProfiles, learningProgress, worksheetSubmissions, assessmentAttempts, reflections, appSettings, gameProgress] =
       await Promise.all([
         database.localProfiles.toArray(),
         database.learningProgress.toArray(),
@@ -145,6 +159,7 @@ export async function buildBackup(database: LearningAppDatabase = db): Promise<B
         database.assessmentAttempts.toArray(),
         database.reflections.toArray(),
         database.appSettings.toArray(),
+        database.gameProgress.toArray(),
       ])
     return {
       app: BACKUP_APP_ID,
@@ -157,6 +172,7 @@ export async function buildBackup(database: LearningAppDatabase = db): Promise<B
         assessmentAttempts,
         reflections,
         appSettings,
+        gameProgress,
       },
     }
   })
@@ -204,7 +220,11 @@ export function parseBackupText(text: string): BackupFile {
     )
   }
 
-  return parsed.data as BackupFile
+  return {
+    ...parsed.data,
+    schemaVersion: BACKUP_SCHEMA_VERSION,
+    data: { ...parsed.data.data, gameProgress: parsed.data.data.gameProgress ?? [] },
+  } as BackupFile
 }
 
 export async function readBackupFile(file: File): Promise<BackupFile> {
@@ -234,6 +254,7 @@ const STORE_NAMES: StoreName[] = [
   'assessmentAttempts',
   'reflections',
   'appSettings',
+  'gameProgress',
 ]
 
 interface Timestamped {
@@ -267,6 +288,7 @@ export async function importBackup(
         database.assessmentAttempts,
         database.reflections,
         database.appSettings,
+        database.gameProgress,
       ],
       async () => {
         const summary: ImportSummary = {

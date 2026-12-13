@@ -8,7 +8,9 @@ import { AppIcon, type AppIconName } from '@/components/ui/AppIcon'
 import { LoadingSkeleton } from '@/components/ui/States'
 import { useProfile } from '@/app/profile-context'
 import { useLearningProgress } from '@/hooks/useLearningProgress'
+import { useGameProgress } from '@/hooks/useGameProgress'
 import { moduleInfo } from '@/content/module'
+import { MAX_TOTAL_STARS } from '@/lib/games'
 import type { LearningStatus } from '@/types'
 
 interface JourneyItem {
@@ -112,6 +114,7 @@ const statusMeta: Record<LearningStatus, { label: string; variant: 'neutral' | '
 export function LearnDashboardPage() {
   const { profile } = useProfile()
   const { byKey, loading, error } = useLearningProgress()
+  const { totalStars } = useGameProgress()
 
   const completedCount = journey.filter((item) => byKey.get(item.key)?.status === 'completed').length
   const inProgress = journey.filter((item) => byKey.get(item.key)?.status === 'in_progress').length
@@ -212,7 +215,28 @@ export function LearnDashboardPage() {
         </div>
       )}
 
-      <Card className="mt-6" variant="muted">
+      <Card className="mt-6" variant="lesson">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex min-w-0 items-start gap-2.5">
+            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--radius-md)] bg-accent-soft text-[var(--color-warning)]">
+              <AppIcon name="gamepad" size={22} />
+            </span>
+            <div className="min-w-0">
+              <h2 className="text-base font-extrabold text-primary">Media Digital</h2>
+              <p className="text-xs leading-relaxed text-text-muted">
+                Mini-game, kuis tantangan, dan koleksi bintang. Sudah punya {totalStars}/{MAX_TOTAL_STARS} bintang.
+              </p>
+            </div>
+          </div>
+          <Button asChild size="sm" variant="secondary" className="shrink-0">
+            <Link to="/media">
+              <AppIcon name="play-circle" size={16} /> Buka Media Digital
+            </Link>
+          </Button>
+        </div>
+      </Card>
+
+      <Card className="mt-3" variant="muted">
         <div className="flex items-start gap-2.5">
           <AppIcon name="shield" size={18} className="mt-0.5 shrink-0 text-success" />
           <div>

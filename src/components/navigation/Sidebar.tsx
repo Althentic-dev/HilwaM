@@ -50,7 +50,7 @@ function NavGroup({ title, items }: { title: string; items: NavItem[] }) {
 export function Sidebar() {
   const { profile } = useProfile()
   return (
-    <aside className="fixed inset-y-0 left-0 z-30 hidden w-72 flex-col border-r border-border/70 bg-surface px-4 py-5 lg:flex">
+    <aside className="fixed inset-y-0 left-0 z-30 hidden w-72 flex-col border-r border-border/70 bg-surface px-4 py-5 lg:flex print:hidden">
       <Brand className="mb-6 px-2" />
       <nav className="scrollbar-thin flex-1 space-y-5 overflow-y-auto pr-1" aria-label="Navigasi utama">
         <NavGroup title="Perjalanan" items={primaryNav} />

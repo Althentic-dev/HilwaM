@@ -6,6 +6,12 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/) dan
 
 ## [Unreleased]
 
+### Added
+
+- Media Digital: Roda Putar Interaksi, Detektif Interaksi, Cocokkan Pasangan, Kuis Tantangan, koleksi bintang, sertifikat pencapaian, dan sound toggle.
+- Store `gameProgress` (Dexie schema v3) beserta integrasi backup schema v2.
+- Backup v1 lama tetap dapat diimpor; data game kosong ditambahkan otomatis.
+
 ## [1.0.0] - 2026-12-13
 
 Rilis stabil pertama aplikasi pembelajaran Petualangan Interaksi Sosial.

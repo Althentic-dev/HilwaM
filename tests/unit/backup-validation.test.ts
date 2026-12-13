@@ -16,10 +16,48 @@ const validBackup = {
 }
 
 describe('validasi file cadangan', () => {
-  it('menerima struktur cadangan yang valid', () => {
+  it('menerima struktur cadangan yang valid dan menormalkan versi lama', () => {
     const parsed = parseBackupText(JSON.stringify(validBackup))
     expect(parsed.app).toBe('petualangan-interaksi-sosial')
-    expect(parsed.schemaVersion).toBe(1)
+    expect(parsed.schemaVersion).toBe(2)
+    expect(parsed.data.gameProgress).toEqual([])
+  })
+
+  it('menerima cadangan v2 dengan data game', () => {
+    const withGame = {
+      ...validBackup,
+      schemaVersion: 2,
+      data: {
+        ...validBackup.data,
+        gameProgress: [
+          {
+            id: 'game:p1:quiz',
+            profileId: 'p1',
+            gameKey: 'quiz',
+            bestStars: 3,
+            bestScore: 100,
+            plays: 2,
+            lastPlayedAt: '2026-12-13T08:00:00.000Z',
+            updatedAt: '2026-12-13T08:00:00.000Z',
+          },
+        ],
+      },
+    }
+    const parsed = parseBackupText(JSON.stringify(withGame))
+    expect(parsed.data.gameProgress).toHaveLength(1)
+    expect(parsed.data.gameProgress[0].bestStars).toBe(3)
+  })
+
+  it('menolak data game dengan bentuk salah', () => {
+    const broken = {
+      ...validBackup,
+      schemaVersion: 2,
+      data: {
+        ...validBackup.data,
+        gameProgress: [{ id: 'x', gameKey: 'quiz', bestStars: 99 }],
+      },
+    }
+    expect(() => parseBackupText(JSON.stringify(broken))).toThrowError(BackupValidationError)
   })
 
   it('menolak JSON rusak', () => {

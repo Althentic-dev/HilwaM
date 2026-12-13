@@ -19,7 +19,7 @@ export function TopBar({ onOpenMenu }: { onOpenMenu: () => void }) {
   const location = useLocation()
 
   return (
-    <header className="sticky top-0 z-20 border-b border-border/60 bg-bg/90 backdrop-blur-md">
+    <header className="sticky top-0 z-20 border-b border-border/60 bg-bg/90 backdrop-blur-md print:hidden">
       <div className="mx-auto flex h-16 w-full max-w-[1200px] items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
         <div className="flex min-w-0 items-center gap-2">
           <button
@@ -102,6 +102,7 @@ export function TopBar({ onOpenMenu }: { onOpenMenu: () => void }) {
 }
 
 function pathTitle(pathname: string): string {
+  if (pathname.startsWith('/media')) return 'Media Digital'
   if (pathname.startsWith('/materi')) return 'Materi belajar'
   if (pathname.startsWith('/modul')) return 'Modul Ajar'
   if (pathname.startsWith('/aktivitas')) return 'Aktivitas Discovery Learning'

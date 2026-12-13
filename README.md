@@ -17,6 +17,7 @@ Disusun dari Modul Ajar IPAS Kurikulum Merdeka oleh **Hilwa Salsabila** (NPM 248
 - Hasil dengan rincian skor, kunci, dan pembahasan bertanda “tambahan”.
 - Refleksi siswa dan guru, glosarium 8 istilah, daftar pustaka.
 - **Mode Guru lokal**: meninjau LKPD, menilai uraian, rubrik karya, memberi umpan balik.
+- **Media Digital**: roda putar interaksi, detektif interaksi, cocokkan pasangan, kuis tantangan, koleksi bintang, sertifikat, dan sound toggle.
 - PWA installable + offline setelah cache awal.
 - Tidak ada akun, backend, analytics, atau sinkronisasi cloud.
 
@@ -101,6 +102,7 @@ Seluruh data belajar disimpan di **IndexedDB** melalui Dexie (`petualangan-inter
 - `assessmentAttempts` — jawaban evaluasi, skor, penilaian uraian
 - `reflections` — refleksi siswa/guru
 - `appSettings` — profil aktif dan pengaturan ringan
+- `gameProgress` — bintang, skor terbaik, dan jumlah main Media Digital (schema v3)
 
 Schema memiliki versi 1 → 2 (menambah index dan menormalkan record lama) serta diuji migrasinya. Tidak ada materi statis/kunci jawaban yang disimpan sebagai data pengguna.
 

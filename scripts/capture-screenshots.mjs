@@ -13,6 +13,9 @@ const shots = [
   { name: 'lkpd1-mobile', route: '/#/lkpd/1', width: 390, height: 844 },
   { name: 'assessment-desktop', route: '/#/evaluasi', width: 1440, height: 1000 },
   { name: 'modul-mobile', route: '/#/modul', width: 390, height: 844 },
+  { name: 'media-hub-desktop', route: '/#/media', width: 1440, height: 1000 },
+  { name: 'media-matching-mobile', route: '/#/media/game/matching', width: 390, height: 844 },
+  { name: 'certificate-locked', route: '/#/media/sertifikat', width: 1440, height: 1000 },
 ]
 
 const browser = await chromium.launch()
