@@ -1,9 +1,9 @@
-# Context — Petualangan Interaksi Sosial
+# Context: Petualangan Interaksi Sosial
 
 ## 1. Identitas Produk
 
 - **Nama kerja:** Petualangan Interaksi Sosial
-- **Domain materi:** IPAS — Ilmu Pengetahuan Alam dan Sosial
+- **Domain materi:** IPAS (Ilmu Pengetahuan Alam dan Sosial)
 - **Jenjang:** Fase B, Kelas IV SD, Semester 1
 - **Tahun ajaran pada modul:** 2026/2027
 - **Topik:** Mengenal Perbedaan Kehidupan Masyarakat Desa dan Kota

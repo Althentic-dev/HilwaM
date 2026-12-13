@@ -9,7 +9,7 @@ export function Brand({ compact = false, className }: { compact?: boolean; class
         'inline-flex min-h-11 min-w-0 items-center gap-2.5 rounded-[var(--radius-sm)] px-1 py-1 transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus)]',
         className,
       )}
-      aria-label="Petualangan Interaksi Sosial — beranda"
+      aria-label="Petualangan Interaksi Sosial, beranda"
     >
       <span className="relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] bg-primary text-accent shadow-sm">
         <svg viewBox="0 0 32 32" className="h-6 w-6" aria-hidden="true">

@@ -13,16 +13,16 @@ const dateTimeFormatter = new Intl.DateTimeFormat('id-ID', {
 })
 
 export function formatDate(iso: string | undefined): string {
-  if (!iso) return '—'
+  if (!iso) return '-'
   const date = new Date(iso)
-  if (Number.isNaN(date.getTime())) return '—'
+  if (Number.isNaN(date.getTime())) return '-'
   return dateFormatter.format(date)
 }
 
 export function formatDateTime(iso: string | undefined): string {
-  if (!iso) return '—'
+  if (!iso) return '-'
   const date = new Date(iso)
-  if (Number.isNaN(date.getTime())) return '—'
+  if (Number.isNaN(date.getTime())) return '-'
   return dateTimeFormatter.format(date)
 }
 

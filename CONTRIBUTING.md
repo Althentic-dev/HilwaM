@@ -1,11 +1,11 @@
-# Contributing — Petualangan Interaksi Sosial
+# Contributing: Petualangan Interaksi Sosial
 
 Terima kasih sudah ingin membantu! Proyek ini adalah aplikasi pembelajaran IPAS kelas IV yang menyimpan seluruh data siswa secara lokal di browser.
 
 ## Sebelum mulai
 
 1. Baca `README.md` dan `AGENTS.md`.
-2. Untuk perubahan materi/soal, baca `docs/MODUL_AJAR.md` — ini sumber kebenaran konten.
+2. Untuk perubahan materi/soal, baca `docs/MODUL_AJAR.md` karena ini sumber kebenaran konten.
 3. Cek issue yang sudah ada agar tidak bekerja ganda.
 
 ## Setup

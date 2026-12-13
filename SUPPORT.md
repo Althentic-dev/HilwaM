@@ -4,10 +4,10 @@ Butuh bantuan menggunakan atau mengembangkan **Petualangan Interaksi Sosial**?
 
 ## Baca dulu
 
-- `README.md` — fitur, setup, backup, deploy.
-- `docs/MODUL_AJAR.md` — isi materi dan soal.
-- `CONTRIBUTING.md` — aturan kontribusi dan perintah pengujian.
-- `SECURITY.md` — cara melaporkan kerentanan.
+- `README.md`: fitur, setup, backup, deploy.
+- `docs/MODUL_AJAR.md`: isi materi dan soal.
+- `CONTRIBUTING.md`: aturan kontribusi dan perintah pengujian.
+- `SECURITY.md`: cara melaporkan kerentanan.
 
 ## Bertanya atau melaporkan bug
 

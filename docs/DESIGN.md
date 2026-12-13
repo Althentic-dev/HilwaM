@@ -1,4 +1,4 @@
-# Design System & UI/UX — Petualangan Interaksi Sosial
+# Design System & UI/UX: Petualangan Interaksi Sosial
 
 ## 1. Arah Visual
 

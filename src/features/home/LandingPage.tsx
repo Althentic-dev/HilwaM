@@ -174,9 +174,9 @@ export function LandingPage() {
         </section>
 
         <footer className="mt-10 border-t border-border pt-4 text-center text-xs leading-relaxed text-text-muted">
-          <p className="font-bold text-primary">Modul Ajar IPAS Kelas IV SD — Kurikulum Merdeka</p>
+          <p className="font-bold text-primary">Modul Ajar IPAS Kelas IV SD, Kurikulum Merdeka</p>
           <p>
-            Disusun oleh {moduleInfo.author} ({moduleInfo.npm}) — {moduleInfo.institution}
+            Disusun oleh {moduleInfo.author} ({moduleInfo.npm}), {moduleInfo.institution}
           </p>
         </footer>
       </main>

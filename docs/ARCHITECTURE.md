@@ -1,4 +1,4 @@
-# Architecture — Petualangan Interaksi Sosial
+# Architecture: Petualangan Interaksi Sosial
 
 ## 1. Tujuan Arsitektur
 

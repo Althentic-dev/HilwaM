@@ -125,7 +125,7 @@ export function ResultsPage() {
         <Card className="p-4">
           <p className="text-xs font-bold text-text-muted">Uraian</p>
           <p className="text-2xl font-extrabold text-primary">
-            {graded ? (attempt.essayScore ?? 0) : '—'}
+            {graded ? (attempt.essayScore ?? 0) : '-'}
             <span className="text-sm text-text-muted">/20</span>
           </p>
           <ProgressBar value={graded ? ((attempt.essayScore ?? 0) / 20) * 100 : 0} className="mt-1.5" tone="accent" />
@@ -181,13 +181,13 @@ export function ResultsPage() {
                         <AppIcon name={correct ? 'circle-check' : 'circle-x'} size={14} className="mt-0.5 shrink-0" />
                         <span>
                           Jawabanmu: <strong>{chosen ?? 'Kosong'}</strong>
-                          {chosenOption ? ` — ${chosenOption.text}` : ''}
+                          {chosenOption ? ` (${chosenOption.text})` : ''}
                         </span>
                       </p>
                       <p className="flex gap-1 rounded-[var(--radius-sm)] bg-primary-soft/50 px-2 py-1 text-primary">
                         <AppIcon name="check" size={14} className="mt-0.5 shrink-0" />
                         <span>
-                          Kunci: <strong>{question.answer}</strong> — {answerOption?.text}
+                          Kunci: <strong>{question.answer}</strong> ({answerOption?.text})
                         </span>
                       </p>
                     </div>

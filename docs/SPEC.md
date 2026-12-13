@@ -1,4 +1,4 @@
-# Technical Specification — Petualangan Interaksi Sosial
+# Technical Specification: Petualangan Interaksi Sosial
 
 ## 1. Konvensi
 
@@ -53,25 +53,25 @@ Durasi merupakan alokasi pada modul sumber. Aplikasi dapat menampilkan timer ops
 
 ## 3. Spesifikasi LKPD
 
-### LKPD 1 — Mengidentifikasi Ciri-Ciri dan Pekerjaan Desa-Kota
+### LKPD 1: Mengidentifikasi Ciri-Ciri dan Pekerjaan Desa-Kota
 
 **Identitas:** nama, kelas/tanggal, kelompok, anggota.
 
-**Kegiatan A — klasifikasi lingkungan**
-1. Banyak dijumpai sawah hijau, ladang, dan aliran sungai bersih. — Desa
-2. Gedung pencakar langit, pusat belanja modern, dan halte bus. — Kota
-3. Jalan raya sering macet pada jam kerja. — Kota
-4. Udara sejuk, bebas polusi, dan malam hari tenang. — Desa
-5. Gotong royong dan silaturahmi antarwarga erat. — Desa
+**Kegiatan A: klasifikasi lingkungan**
+1. Banyak dijumpai sawah hijau, ladang, dan aliran sungai bersih. (Desa)
+2. Gedung pencakar langit, pusat belanja modern, dan halte bus. (Kota)
+3. Jalan raya sering macet pada jam kerja. (Kota)
+4. Udara sejuk, bebas polusi, dan malam hari tenang. (Desa)
+5. Gotong royong dan silaturahmi antarwarga erat. (Desa)
 
-**Kegiatan B — klasifikasi pekerjaan**
-1. Petani padi dan pemetik teh. — Desa
-2. Karyawan kantor bank dan programmer. — Kota
-3. Peternak sapi perah dan ayam kampung. — Desa
-4. Sopir TransJakarta dan masinis KRL perkotaan. — Kota
-5. Nelayan tradisional pembuat terasi. — Desa
+**Kegiatan B: klasifikasi pekerjaan**
+1. Petani padi dan pemetik teh. (Desa)
+2. Karyawan kantor bank dan programmer. (Kota)
+3. Peternak sapi perah dan ayam kampung. (Desa)
+4. Sopir TransJakarta dan masinis KRL perkotaan. (Kota)
+5. Nelayan tradisional pembuat terasi. (Desa)
 
-**Kegiatan C — pertanyaan analisis**
+**Kegiatan C: pertanyaan analisis**
 1. Mengapa masyarakat perkotaan memiliki jenis pekerjaan lebih bervariasi dibandingkan masyarakat desa?
 2. Jelaskan perbedaan kebiasaan gotong royong antara masyarakat pedesaan dan perkotaan!
 
@@ -79,7 +79,7 @@ Kunci/contoh jawaban sumber:
 - Kota memiliki fasilitas dan sarana industri/jasa yang kompleks.
 - Desa lebih erat dan gotong royong tinggi; kota cenderung individualistis.
 
-### LKPD 2 — Interaksi dan Ketergantungan Desa-Kota
+### LKPD 2: Interaksi dan Ketergantungan Desa-Kota
 
 Studi kasus:
 “Kota Permata adalah kota besar yang dipenuhi gedung perkantoran. Setiap hari pukul 03.00 pagi, truk-truk dari Desa Hijau datang membawa ton beras, cabai, dan sayuran segar menuju pasar induk kota. Sebaliknya, saat kembali ke desa, truk tersebut membawa muatan pupuk buatan pabrik, pakaian jadi, serta alat-alat elektronik hasil produksi kota.”
@@ -98,7 +98,7 @@ Kesimpulan rumpang:
 - Desa membutuhkan kota karena kota menyediakan barang olahan/industri, teknologi, dan fasilitas.
 - Hubungan bersifat saling membutuhkan/melengkapi (interdependensi).
 
-### LKPD 3 — Pengayaan
+### LKPD 3: Pengayaan
 
 Siswa menggambar suasana permukiman desa dan kota beserta alur perdagangan barang. Sediakan area ilustrasi, label ciri utama desa, dan label ciri utama kota.
 

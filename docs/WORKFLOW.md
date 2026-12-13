@@ -1,4 +1,4 @@
-# Workflow — Petualangan Interaksi Sosial
+# Workflow: Petualangan Interaksi Sosial
 
 ## 1. Alur Pengguna Siswa
 
@@ -22,7 +22,7 @@ flowchart TD
 
 ## 2. Alur Discovery Learning
 
-### Pertemuan 1 — Karakteristik dan Mata Pencaharian Desa-Kota (70 menit)
+### Pertemuan 1: Karakteristik dan Mata Pencaharian Desa-Kota (70 menit)
 1. Pendahuluan (10 menit): salam, doa, presensi, apersepsi foto desa-kota, tujuan, pembagian kelompok.
 2. Stimulasi (5 menit): siswa mengamati kartu gambar fasilitas, suasana, dan pekerjaan.
 3. Problem Statement (3 menit): mengapa pekerjaan desa banyak di sektor pertanian sedangkan kota banyak di kantor dan pabrik?
@@ -32,7 +32,7 @@ flowchart TD
 7. Generalization (3 menit): simpulkan perbedaan alam dan pekerjaan.
 8. Penutup (10 menit): rangkuman, tugas bertanya asal bahan makanan di rumah, doa.
 
-### Pertemuan 2 — Interaksi Saling Ketergantungan (70 menit)
+### Pertemuan 2: Interaksi Saling Ketergantungan (70 menit)
 1. Pendahuluan (8 menit): review dan pembahasan tugas rumah.
 2. Stimulasi (4 menit): amati alur beras dari sawah desa hingga supermarket kota.
 3. Problem Statement (2 menit): apa yang terjadi jika desa tidak menyuplai makanan atau kota tidak menyuplai mesin?
@@ -62,7 +62,7 @@ flowchart TD
 - Melengkapi tiga kalimat kesimpulan interdependensi.
 - Menyimpan dan mengirim hasil.
 
-### LKPD 3 — Pengayaan
+### LKPD 3: Pengayaan
 - Siswa membuka kanvas/area gambar.
 - Menggambar suasana desa dan kota.
 - Menuliskan ciri utama masing-masing.
