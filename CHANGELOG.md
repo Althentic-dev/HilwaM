@@ -6,11 +6,20 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/) dan
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-13
+
+Rilis Media Digital: mini-game, koleksi bintang, dan sertifikat.
+
 ### Added
 
 - Media Digital: Roda Putar Interaksi, Detektif Interaksi, Cocokkan Pasangan, Kuis Tantangan, koleksi bintang, sertifikat pencapaian, dan sound toggle.
 - Store `gameProgress` (Dexie schema v3) beserta integrasi backup schema v2.
 - Backup v1 lama tetap dapat diimpor; data game kosong ditambahkan otomatis.
+- Halaman koleksi bintang dengan lencana pencapaian dan sertifikat yang dapat dicetak.
+
+### Changed
+
+- Versi proyek dinaikkan dari `1.0.0` menjadi `1.1.0` dan ditampilkan di halaman Pengaturan.
 
 ## [1.0.0] - 2026-12-13
 

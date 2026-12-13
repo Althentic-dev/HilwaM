@@ -462,7 +462,7 @@ export function SettingsPage() {
 
       <p className="mt-5 flex items-start gap-1.5 text-[11px] leading-relaxed text-text-muted">
         <AppIcon name="info" size={13} className="mt-0.5 shrink-0" />
-        Petualangan Interaksi Sosial v1.0.0 • Tanpa server, tanpa analitik, tanpa akun. Data hanya
+        Petualangan Interaksi Sosial v1.1.0 • Tanpa server, tanpa analitik, tanpa akun. Data hanya
         berada di perangkat ini.
       </p>
 
