@@ -6,6 +6,10 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/) dan
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-13
+
+Rilis breaking: penghapusan LKPD digital.
+
 ### Removed
 
 - Fitur LKPD digital (LKPD 1, 2, 3), termasuk halaman, route, komponen, hook, tipe, dan store `worksheetSubmissions`.
@@ -16,6 +20,8 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/) dan
 - Backup JSON schema v3; file backup v1/v2 tetap diterima dan dinormalisasi.
 - Mode Guru kini berfokus pada penilaian uraian evaluasi.
 - Bottom navigation memakai Media Digital sebagai pengganti LKPD.
+- Dokumentasi sumber LKPD di `docs/` diarsipkan dan tidak lagi menjadi bagian fitur aplikasi.
+- Versi proyek dinaikkan dari `1.2.0` menjadi `2.0.0`.
 
 ## [1.2.0] - 2026-12-13
 
