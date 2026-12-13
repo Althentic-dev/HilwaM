@@ -1,0 +1,36 @@
+# Changelog
+
+Semua perubahan penting pada proyek ini didokumentasikan di sini.
+
+Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/) dan penomoran versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-13
+
+Rilis MVP awal.
+
+### Added
+
+- Aplikasi pembelajaran IPAS kelas IV tentang perbedaan kehidupan masyarakat desa dan kota.
+- Landing page, peta perjalanan belajar, dan progres lokal.
+- Materi pengantar, perbandingan lima aspek, interdependensi dua arah, dan sikap menghargai keragaman.
+- Aktivitas Discovery Learning Pertemuan 1 dan 2 sesuai skenario modul.
+- LKPD 1 (ciri lingkungan & pekerjaan), LKPD 2 (studi kasus Kota Permata/Desa Hijau), dan LKPD 3 (pengayaan menggambar miniatur desa-kota).
+- Evaluasi sumatif 10 pilihan ganda + 2 uraian dengan kunci dan pedoman skor.
+- Penilaian pilihan ganda otomatis dan penilaian uraian manual oleh guru.
+- Halaman hasil, refleksi siswa/guru, glosarium, dan daftar pustaka.
+- Mode Guru lokal untuk meninjau LKPD, menilai uraian, memberi umpan balik, dan melihat rubrik.
+- Database lokal IndexedDB melalui Dexie (6 store) dengan schema versioning dan migrasi v1 → v2.
+- Autosave LKPD, evaluasi, dan refleksi.
+- Ekspor/impor backup JSON berversi dengan validasi, batas 5 MB, serta pilihan merge/replace.
+- Profil lokal ganda, status penyimpanan perangkat, dan fungsi hapus seluruh data dengan konfirmasi.
+- PWA installable dan mode offline setelah cache awal.
+- UI kustom responsif dengan design token krem-hijau-emas, target sentuh 44 px, dan dukungan keyboard.
+- Deployment GitHub Pages melalui GitHub Actions dengan base path `/HilwaM/`.
+- Pengujian Vitest (unit, komponen, database, migrasi, backup) dan Playwright E2E.
+
+### Notes
+
+- Tidak ada backend, akun online, analytics, atau sinkronisasi antarperangkat.
+- Data terikat pada origin dan profil browser; backup manual adalah satu-satunya cara pemindahan data.
