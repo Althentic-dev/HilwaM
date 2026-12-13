@@ -106,7 +106,6 @@ function pathTitle(pathname: string): string {
   if (pathname.startsWith('/materi')) return 'Materi belajar'
   if (pathname.startsWith('/modul')) return 'Modul Ajar'
   if (pathname.startsWith('/aktivitas')) return 'Aktivitas Discovery Learning'
-  if (pathname.startsWith('/lkpd')) return 'Lembar Kerja Peserta Didik'
   if (pathname.startsWith('/evaluasi')) return 'Evaluasi sumatif'
   if (pathname.startsWith('/hasil')) return 'Hasil belajar'
   if (pathname.startsWith('/refleksi')) return 'Refleksi'

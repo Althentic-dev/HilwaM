@@ -54,15 +54,6 @@ const ActivityMeeting2Page = lazy(() =>
     default: module.ActivityMeeting2Page,
   })),
 )
-const Worksheet1Page = lazy(() =>
-  import('@/features/worksheets/Worksheet1Page').then((module) => ({ default: module.Worksheet1Page })),
-)
-const Worksheet2Page = lazy(() =>
-  import('@/features/worksheets/Worksheet2Page').then((module) => ({ default: module.Worksheet2Page })),
-)
-const Worksheet3Page = lazy(() =>
-  import('@/features/worksheets/Worksheet3Page').then((module) => ({ default: module.Worksheet3Page })),
-)
 const AssessmentPage = lazy(() =>
   import('@/features/assessment/AssessmentPage').then((module) => ({ default: module.AssessmentPage })),
 )
@@ -127,11 +118,6 @@ export function AppRouter() {
             <Route path="/aktivitas" element={<Navigate to="/aktivitas/pertemuan-1" replace />} />
             <Route path="/aktivitas/pertemuan-1" element={<ActivityMeeting1Page />} />
             <Route path="/aktivitas/pertemuan-2" element={<ActivityMeeting2Page />} />
-
-            <Route path="/lkpd" element={<Navigate to="/lkpd/1" replace />} />
-            <Route path="/lkpd/1" element={<Worksheet1Page />} />
-            <Route path="/lkpd/2" element={<Worksheet2Page />} />
-            <Route path="/lkpd/3" element={<Worksheet3Page />} />
 
             <Route path="/evaluasi" element={<AssessmentPage />} />
             <Route path="/hasil" element={<ResultsPage />} />

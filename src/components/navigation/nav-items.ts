@@ -12,7 +12,7 @@ export const primaryNav: NavItem[] = [
   { to: '/belajar', label: 'Belajar', icon: 'compass', match: '/belajar' },
   { to: '/materi/pengantar', label: 'Materi', icon: 'book-open', match: '/materi' },
   { to: '/aktivitas/pertemuan-1', label: 'Aktivitas', icon: 'puzzle', match: '/aktivitas' },
-  { to: '/lkpd/1', label: 'LKPD', icon: 'clipboard-list', match: '/lkpd' },
+  { to: '/media', label: 'Media Digital', icon: 'gamepad', match: '/media' },
   { to: '/evaluasi', label: 'Evaluasi', icon: 'target', match: '/evaluasi' },
 ]
 
@@ -32,7 +32,7 @@ export const toolNav: NavItem[] = [
 export const bottomNav: NavItem[] = [
   { to: '/belajar', label: 'Belajar', icon: 'compass', match: '/belajar' },
   { to: '/materi/pengantar', label: 'Materi', icon: 'book-open', match: '/materi' },
-  { to: '/lkpd/1', label: 'LKPD', icon: 'clipboard-list', match: '/lkpd' },
+  { to: '/media', label: 'Media', icon: 'gamepad', match: '/media' },
   { to: '/evaluasi', label: 'Evaluasi', icon: 'target', match: '/evaluasi' },
 ]
 

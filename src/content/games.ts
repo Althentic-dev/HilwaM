@@ -1,5 +1,5 @@
 import type { OptionKey, Region } from '@/types'
-import { lkpd1 } from '@/content/worksheets'
+import { environmentClassifications, jobClassifications } from '@/content/classification'
 
 export interface GameQuestion {
   id: string
@@ -266,8 +266,10 @@ export const matchingPairs: MatchingPair[] = [
 ]
 
 export const quizRegionQuestions: GameQuestion[] = [
-  ...lkpd1.activityA.items.map((item) => regionQuestion(`quiz-a-${item.id}`, item.statement, item.answer)),
-  ...lkpd1.activityB.items.map((item) => regionQuestion(`quiz-b-${item.id}`, item.job, item.answer)),
+  ...environmentClassifications.map((item) =>
+    regionQuestion(`quiz-a-${item.id}`, item.statement, item.answer),
+  ),
+  ...jobClassifications.map((item) => regionQuestion(`quiz-b-${item.id}`, item.job, item.answer)),
 ]
 
 export const quizPool: GameQuestion[] = [

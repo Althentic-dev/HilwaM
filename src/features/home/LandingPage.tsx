@@ -15,9 +15,9 @@ const highlights: { icon: AppIconName; title: string; description: string }[] = 
     description: 'Lingkungan, pekerjaan, hubungan sosial, fasilitas, dan ritme kehidupan.',
   },
   {
-    icon: 'clipboard-list',
-    title: '3 LKPD digital',
-    description: 'Dua LKPD inti dan satu pengayaan menggambar miniatur desa-kota.',
+    icon: 'gamepad',
+    title: 'Media Digital',
+    description: 'Mini-game, kuis tantangan, koleksi bintang, dan sertifikat.',
   },
   {
     icon: 'target',
@@ -84,7 +84,7 @@ export function LandingPage() {
             </p>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-text-muted sm:text-base">
               Belajar sambil menjelajah! Bandingkan suasana desa dan kota, temukan mengapa keduanya
-              saling membutuhkan, lalu uji pemahamanmu lewat LKPD dan evaluasi yang seru.
+              saling membutuhkan, lalu uji pemahamanmu lewat media digital dan evaluasi yang seru.
             </p>
             <div className="mt-5 flex flex-col gap-2 sm:flex-row">
               <Button asChild size="lg">
