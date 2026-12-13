@@ -5,6 +5,7 @@ import { Card } from '@/components/ui/Card'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
 import { AppIcon } from '@/components/ui/AppIcon'
+import { Checkbox } from '@/components/ui/Checkbox'
 import {
   Accordion,
   AccordionContent,
@@ -148,22 +149,26 @@ export function ActivityMeeting2Page() {
           <fieldset className="mt-2">
             <legend className="sr-only">Daftar periksa gallery walk</legend>
             <div className="space-y-1.5">
-              {galleryChecklist.map((item) => (
-                <label
-                  key={item}
-                  className="flex min-h-11 cursor-pointer items-center gap-2 rounded-[var(--radius-sm)] border border-border px-3 py-2 text-sm text-text transition hover:border-primary/40"
-                >
-                  <input
-                    type="checkbox"
-                    checked={Boolean(checked[item])}
-                    onChange={() =>
-                      setChecked((current) => ({ ...current, [item]: !current[item] }))
-                    }
-                    className="h-4 w-4 shrink-0 accent-[var(--color-primary)]"
-                  />
-                  {item}
-                </label>
-              ))}
+              {galleryChecklist.map((item, index) => {
+                const checkboxId = `gallery-check-${index}`
+                return (
+                  <div
+                    key={item}
+                    className="flex min-h-11 items-center gap-2 rounded-[var(--radius-sm)] border border-border px-3 py-2 text-sm text-text transition hover:border-primary/40"
+                  >
+                    <Checkbox
+                      id={checkboxId}
+                      checked={Boolean(checked[item])}
+                      onCheckedChange={() =>
+                        setChecked((current) => ({ ...current, [item]: !current[item] }))
+                      }
+                    />
+                    <label htmlFor={checkboxId} className="min-w-0 cursor-pointer">
+                      {item}
+                    </label>
+                  </div>
+                )
+              })}
             </div>
           </fieldset>
           <p className="mt-1.5 text-xs font-bold text-text-muted">
