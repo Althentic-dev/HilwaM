@@ -1,5 +1,4 @@
 export type LearningStatus = 'not_started' | 'in_progress' | 'completed'
-export type WorksheetStatus = 'draft' | 'submitted' | 'reviewed'
 export type AssessmentStatus = 'in_progress' | 'submitted' | 'graded'
 export type Region = 'desa' | 'kota'
 export type OptionKey = 'A' | 'B' | 'C' | 'D'
@@ -20,28 +19,6 @@ export interface LearningProgress {
   status: LearningStatus
   progressPercent: number
   updatedAt: string
-}
-
-export type WorksheetAnswerValue =
-  | string
-  | number
-  | boolean
-  | null
-  | string[]
-  | Record<string, string>
-
-export type WorksheetAnswers = Record<string, WorksheetAnswerValue>
-
-export interface WorksheetSubmission {
-  id: string
-  profileId: string
-  worksheetKey: string
-  answers: WorksheetAnswers
-  status: WorksheetStatus
-  submittedAt?: string
-  updatedAt: string
-  teacherScore?: number
-  teacherNotes?: string
 }
 
 export interface Essay1Grade {
@@ -107,7 +84,6 @@ export interface BackupFile {
   data: {
     localProfiles: LocalProfile[]
     learningProgress: LearningProgress[]
-    worksheetSubmissions: WorksheetSubmission[]
     assessmentAttempts: AssessmentAttempt[]
     reflections: ReflectionRecord[]
     appSettings: AppSetting[]
@@ -146,12 +122,6 @@ export interface JobClassification {
   id: string
   job: string
   answer: Region
-}
-
-export interface AnalysisQuestion {
-  id: string
-  prompt: string
-  answerKey: string
 }
 
 export interface MultipleChoiceOption {

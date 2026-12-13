@@ -16,11 +16,12 @@ const validBackup = {
 }
 
 describe('validasi file cadangan', () => {
-  it('menerima struktur cadangan yang valid dan menormalkan versi lama', () => {
+  it('menerima cadangan v1 lama, menormalkan versi, dan membuang data LKPD', () => {
     const parsed = parseBackupText(JSON.stringify(validBackup))
     expect(parsed.app).toBe('petualangan-interaksi-sosial')
-    expect(parsed.schemaVersion).toBe(2)
+    expect(parsed.schemaVersion).toBe(3)
     expect(parsed.data.gameProgress).toEqual([])
+    expect('worksheetSubmissions' in parsed.data).toBe(false)
   })
 
   it('menerima cadangan v2 dengan data game', () => {
@@ -44,8 +45,39 @@ describe('validasi file cadangan', () => {
       },
     }
     const parsed = parseBackupText(JSON.stringify(withGame))
+    expect(parsed.schemaVersion).toBe(3)
     expect(parsed.data.gameProgress).toHaveLength(1)
     expect(parsed.data.gameProgress[0].bestStars).toBe(3)
+  })
+
+  it('menerima cadangan v3 tanpa worksheetSubmissions', () => {
+    const v3 = {
+      ...validBackup,
+      schemaVersion: 3,
+      data: {
+        localProfiles: [],
+        learningProgress: [],
+        assessmentAttempts: [],
+        reflections: [],
+        appSettings: [],
+        gameProgress: [],
+      },
+    }
+    const parsed = parseBackupText(JSON.stringify(v3))
+    expect(parsed.schemaVersion).toBe(3)
+    expect(parsed.data.gameProgress).toEqual([])
+  })
+
+  it('mengabaikan isi LKPD lama apa pun tanpa mengeksekusinya', () => {
+    const legacy = {
+      ...validBackup,
+      data: {
+        ...validBackup.data,
+        worksheetSubmissions: [{ id: 'w1', answers: { x: '<script>alert(1)</script>' } }],
+      },
+    }
+    const parsed = parseBackupText(JSON.stringify(legacy))
+    expect('worksheetSubmissions' in parsed.data).toBe(false)
   })
 
   it('menolak data game dengan bentuk salah', () => {

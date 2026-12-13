@@ -17,7 +17,7 @@ afterEach(async () => {
 })
 
 describe('migrasi skema IndexedDB', () => {
-  it('mempertahankan data v1 dan menormalkan record lama saat naik ke v2', async () => {
+  it('mempertahankan data v1, menormalkan record, lalu menghapus store LKPD di v4', async () => {
     const name = uniqueName()
 
     const legacy = new Dexie(name)
@@ -53,26 +53,16 @@ describe('migrasi skema IndexedDB', () => {
 
     const upgraded = new LearningAppDatabase(name)
     await upgraded.open()
-    expect(upgraded.verno).toBe(3)
+    expect(upgraded.verno).toBe(4)
 
     const profile = await upgraded.localProfiles.get('p1')
     expect(profile?.displayName).toBe('Siswa Lama')
-
-    const worksheet = await upgraded.worksheetSubmissions.get('w1')
-    expect(worksheet?.answers).toEqual({ 'a.a1': 'desa' })
-    expect(worksheet?.status).toBe('draft')
-    expect(worksheet?.updatedAt).toBeTruthy()
 
     const attempt = await upgraded.assessmentAttempts.get('a1')
     expect(attempt?.answers).toEqual({ multipleChoice: {}, essays: {} })
     expect(attempt?.status).toBe('submitted')
 
-    // The new compound index is usable after the migration.
-    const byCompound = await upgraded.worksheetSubmissions
-      .where('[profileId+worksheetKey]')
-      .equals(['p1', 'lkpd-1'])
-      .first()
-    expect(byCompound?.id).toBe('w1')
+    expect(upgraded.tables.map((table) => table.name)).not.toContain('worksheetSubmissions')
 
     // v3 adds the Media Digital store without disturbing older rows.
     await upgraded.gameProgress.add({
@@ -87,6 +77,48 @@ describe('migrasi skema IndexedDB', () => {
     })
     expect((await upgraded.gameProgress.get('g1'))?.bestStars).toBe(2)
 
+    upgraded.close()
+  })
+
+  it('naik dari v3 ke v4 tanpa kehilangan data game dan menghapus data LKPD', async () => {
+    const name = uniqueName()
+
+    const legacy = new Dexie(name)
+    legacy.version(3).stores({
+      localProfiles: 'id, displayName, createdAt',
+      learningProgress: 'id, profileId, contentKey, [profileId+contentKey], status, updatedAt',
+      worksheetSubmissions: 'id, profileId, worksheetKey, [profileId+worksheetKey], status, updatedAt, submittedAt',
+      assessmentAttempts: 'id, profileId, status, createdAt, submittedAt',
+      reflections: 'id, profileId, reflectionKey, [profileId+reflectionKey], updatedAt',
+      appSettings: 'key',
+      gameProgress: 'id, profileId, gameKey, [profileId+gameKey], bestStars, updatedAt',
+    })
+    await legacy.open()
+    await legacy.table('gameProgress').add({
+      id: 'game:p1:quiz',
+      profileId: 'p1',
+      gameKey: 'quiz',
+      bestStars: 3,
+      bestScore: 100,
+      plays: 2,
+      lastPlayedAt: '2026-02-01T00:00:00.000Z',
+      updatedAt: '2026-02-01T00:00:00.000Z',
+    })
+    await legacy.table('worksheetSubmissions').add({
+      id: 'w1',
+      profileId: 'p1',
+      worksheetKey: 'lkpd-1',
+      answers: {},
+      status: 'submitted',
+      updatedAt: '2026-02-01T00:00:00.000Z',
+    })
+    legacy.close()
+
+    const upgraded = new LearningAppDatabase(name)
+    await upgraded.open()
+    expect(upgraded.verno).toBe(4)
+    expect((await upgraded.gameProgress.get('game:p1:quiz'))?.bestStars).toBe(3)
+    expect(upgraded.tables.map((table) => table.name)).not.toContain('worksheetSubmissions')
     upgraded.close()
   })
 })

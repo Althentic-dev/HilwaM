@@ -6,10 +6,16 @@ import type {
   LearningProgress,
   LocalProfile,
   ReflectionRecord,
-  WorksheetSubmission,
 } from '@/types'
 
 export const DATABASE_NAME = 'petualangan-interaksi-sosial'
+
+interface LegacyWorksheetRow {
+  status?: string
+  updatedAt?: string
+  submittedAt?: string
+  answers?: unknown
+}
 
 /**
  * Schema history
@@ -17,11 +23,11 @@ export const DATABASE_NAME = 'petualangan-interaksi-sosial'
  * v2: adds useful indexes (submittedAt) and normalizes legacy rows that were
  *     missing status/updatedAt/answers fields.
  * v3: adds gameProgress for Media Digital star collection.
+ * v4: removes worksheetSubmissions after the LKPD feature was retired.
  */
 export class LearningAppDatabase extends Dexie {
   localProfiles!: Table<LocalProfile, string>
   learningProgress!: Table<LearningProgress, string>
-  worksheetSubmissions!: Table<WorksheetSubmission, string>
   assessmentAttempts!: Table<AssessmentAttempt, string>
   reflections!: Table<ReflectionRecord, string>
   appSettings!: Table<AppSetting, string>
@@ -54,7 +60,7 @@ export class LearningAppDatabase extends Dexie {
         await transaction
           .table('worksheetSubmissions')
           .toCollection()
-          .modify((row: Partial<WorksheetSubmission>) => {
+          .modify((row: LegacyWorksheetRow) => {
             if (!row.status) row.status = 'draft'
             if (!row.updatedAt) row.updatedAt = row.submittedAt ?? fallbackNow
             if (!row.answers) row.answers = {}
@@ -71,6 +77,10 @@ export class LearningAppDatabase extends Dexie {
 
     this.version(3).stores({
       gameProgress: 'id, profileId, gameKey, [profileId+gameKey], bestStars, updatedAt',
+    })
+
+    this.version(4).stores({
+      worksheetSubmissions: null,
     })
   }
 }
