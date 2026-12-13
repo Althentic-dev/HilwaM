@@ -6,6 +6,21 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/) dan
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-13
+
+Rilis kontrol kustom dan penyempurnaan UI.
+
+### Added
+
+- Komponen `Checkbox` kustom berbasis Radix dengan state checked, indeterminate, focus-visible, dan disabled.
+- Komponen `NumberStepper` kustom dengan tombol minus/plus, pembatas nilai, dan penyaringan input non-angka.
+- Scrollbar kustom untuk WebKit/Chromium/Safari dan Firefox memakai token warna proyek.
+
+### Changed
+
+- Mengganti checkbox native, `details/summary`, spinner angka, dan pemicu file input dengan komponen proyek.
+- Versi proyek dinaikkan dari `1.1.0` menjadi `1.2.0`.
+
 ## [1.1.0] - 2026-12-13
 
 Rilis Media Digital: mini-game, koleksi bintang, dan sertifikat.

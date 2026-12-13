@@ -1,7 +1,7 @@
 {
   "name": "petualangan-interaksi-sosial",
   "private": true,
-  "version": "1.1.0",
+  "version": "1.2.0",
   "type": "module",
   "description": "Aplikasi pembelajaran IPAS kelas IV: Mengenal Perbedaan Kehidupan Masyarakat Desa dan Kota.",
   "scripts": {
