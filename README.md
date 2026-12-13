@@ -2,7 +2,7 @@
 
 Aplikasi web pembelajaran IPAS kelas IV SD (Fase B) tentang **Mengenal Perbedaan Kehidupan Masyarakat Desa dan Kota**. Aplikasi mengubah modul ajar menjadi materi digital, aktivitas Discovery Learning, LKPD, evaluasi sumatif, refleksi, glosarium, dan progres belajar yang tersimpan di perangkat.
 
-Disusun dari Modul Ajar IPAS Kurikulum Merdeka oleh **Hilwa Salsabila** (NPM 248620610071) — Program Studi PGSD.
+Disusun dari Modul Ajar IPAS Kurikulum Merdeka oleh **Hilwa Salsabila** (NPM 248620610071), Program Studi PGSD.
 
 ## Fitur
 
@@ -96,13 +96,13 @@ Tidak ada environment variable yang diperlukan.
 
 Seluruh data belajar disimpan di **IndexedDB** melalui Dexie (`petualangan-interaksi-sosial`):
 
-- `localProfiles` — profil lokal (nama panggilan, kelas opsional)
-- `learningProgress` — status dan persentase per bagian
-- `worksheetSubmissions` — jawaban LKPD, status, nilai guru
-- `assessmentAttempts` — jawaban evaluasi, skor, penilaian uraian
-- `reflections` — refleksi siswa/guru
-- `appSettings` — profil aktif dan pengaturan ringan
-- `gameProgress` — bintang, skor terbaik, dan jumlah main Media Digital (schema v3)
+- `localProfiles`: profil lokal (nama panggilan, kelas opsional)
+- `learningProgress`: status dan persentase per bagian
+- `worksheetSubmissions`: jawaban LKPD, status, nilai guru
+- `assessmentAttempts`: jawaban evaluasi, skor, penilaian uraian
+- `reflections`: refleksi siswa/guru
+- `appSettings`: profil aktif dan pengaturan ringan
+- `gameProgress`: bintang, skor terbaik, dan jumlah main Media Digital (schema v3)
 
 Schema memiliki versi 1 → 2 (menambah index dan menormalkan record lama) serta diuji migrasinya. Tidak ada materi statis/kunci jawaban yang disimpan sebagai data pengguna.
 

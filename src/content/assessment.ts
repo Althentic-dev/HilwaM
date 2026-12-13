@@ -143,7 +143,7 @@ export const essayQuestions: EssayQuestion[] = [
       'Jelaskan 3 perbedaan utama antara masyarakat desa dan masyarakat kota dilihat dari lingkungan fisik, pekerjaan, dan hubungan sosial!',
     maxLength: 2000,
     guidance:
-      'Kunci: Fisik — desa asri/sawah, kota gedung/aspal. Pekerjaan — desa petani/peternak, kota karyawan/jasa. Sosial — desa gotong royong, kota individualistis.',
+      'Kunci: (Fisik) desa asri/sawah, kota gedung/aspal; (Pekerjaan) desa petani/peternak, kota karyawan/jasa; (Sosial) desa gotong royong, kota individualistis.',
     scoring: 'Tiap perbedaan tepat bernilai 3,33. Skor maksimal 10.',
   },
   {

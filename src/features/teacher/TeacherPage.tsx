@@ -287,7 +287,7 @@ function AttemptReviewCard({
 
           <fieldset className="rounded-[var(--radius-sm)] border border-border p-2.5">
             <legend className="px-1 text-xs font-extrabold text-primary">
-              Uraian 1 — perbedaan yang tepat (3,33 poin masing-masing, maks. 10)
+              Uraian 1: perbedaan yang tepat (3,33 poin masing-masing, maks. 10)
             </legend>
             <div className="mt-1 grid gap-1.5 sm:grid-cols-3">
               {[
@@ -309,7 +309,7 @@ function AttemptReviewCard({
           </fieldset>
 
           <div className="rounded-[var(--radius-sm)] border border-border p-2.5">
-            <p className="text-xs font-extrabold text-primary">Uraian 2 — penjelasan & contoh</p>
+            <p className="text-xs font-extrabold text-primary">Uraian 2: penjelasan & contoh</p>
             <div className="mt-1 grid gap-2 sm:grid-cols-2">
               <div>
                 <Label className="mb-1 block text-[11px]">Penjelasan logis (0–5)</Label>

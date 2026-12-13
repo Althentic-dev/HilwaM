@@ -12,7 +12,7 @@ export function NotFoundPage() {
       />
       <EmptyState
         icon="compass"
-        title="404 — Tersesat sebentar"
+        title="404: Tersesat sebentar"
         description="Tenang, kamu bisa kembali ke peta perjalanan belajar."
         action={
           <div className="flex flex-wrap justify-center gap-2">

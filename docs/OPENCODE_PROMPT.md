@@ -1,4 +1,4 @@
-# Master Prompt OpenCode — Build Petualangan Interaksi Sosial
+# Master Prompt OpenCode: Build Petualangan Interaksi Sosial
 
 Anda bertindak sebagai senior full-stack frontend engineer, software architect, product designer, UI/UX engineer, local-data engineer, dan QA engineer. Bangun aplikasi web pembelajaran **Petualangan Interaksi Sosial** secara lengkap berdasarkan seluruh dokumentasi di repository ini.
 
@@ -15,7 +15,7 @@ Baca dan pahami seluruh file:
 
 Jangan mulai implementasi sebelum memahami seluruh dokumen. `MODUL_AJAR.md` adalah sumber kebenaran konten pembelajaran. Jika ada perbedaan, pertahankan isi modul dan catat konflik secara eksplisit; jangan mengarang koreksi.
 
-## KEPUTUSAN ARSITEKTUR FINAL — WAJIB DIIKUTI
+## KEPUTUSAN ARSITEKTUR FINAL: WAJIB DIIKUTI
 
 Aplikasi menggunakan **100% Local Database**:
 - Database: IndexedDB.

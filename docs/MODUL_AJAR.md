@@ -7,7 +7,7 @@
 
 MODUL AJAR IPAS KURIKULUM MERDEKA
 
-        Mengenal Perbedaan Kehidupan Masyarakat Desa dan Kota — Fase B Kelas IV
+        Mengenal Perbedaan Kehidupan Masyarakat Desa dan Kota (Fase B Kelas IV)
 
  BAGIAN I: INFORMASI UMUM MODUL AJAR
 
@@ -118,7 +118,7 @@ D. Sarana dan Prasarana
 
    dari manakah pakaian dan barang elektronik warga desa diperoleh?"
 
-  C. Skenario Pembelajaran — Pertemuan 1: Karakteristik dan Mata Pencaharian Desa-Kota (2 JP /
+  C. Skenario Pembelajaran Pertemuan 1: Karakteristik dan Mata Pencaharian Desa-Kota (2 JP /
   70 Menit)
 
  Tahapan             Deskripsi Kegiatan (Model Discovery Learning)                            Waktu
@@ -131,25 +131,25 @@ D. Sarana dan Prasarana
                            3. Guru menyampaikan tujuan pembelajaran dan membagi kelompok kerja (4-5
                          siswa).
 
-  Inti — Stimulasi      Peserta didik mengamati kartu gambar fasilitas, suasana, dan ragam pekerjaan di     5 Menit
+  Inti: Stimulasi      Peserta didik mengamati kartu gambar fasilitas, suasana, dan ragam pekerjaan di     5 Menit
                     pedesaan serta perkotaan.
 
-  Inti — Problem      Guru mengajukan masalah: "Mengapa mata pencaharian orang desa mayoritas      3 Menit
+  Inti: Problem      Guru mengajukan masalah: "Mengapa mata pencaharian orang desa mayoritas      3 Menit
 
  Statement             bertani, sedangkan orang kota banyak bekerja di kantor dan pabrik?"
 
-  Inti — Data         Kelompok berdiskusi mengelompokkan kartu gambar profesi dan suasana           17 Menit
+  Inti: Data         Kelompok berdiskusi mengelompokkan kartu gambar profesi dan suasana           17 Menit
 
  Collection            lingkungan ke dalam kolom "Masyarakat Desa" atau "Masyarakat Kota".
 
-  Inti — Data           Peserta didik mendiskusikan dan melengkapi tabel analisis perbedaan fisik dan       12 Menit
+  Inti: Data           Peserta didik mendiskusikan dan melengkapi tabel analisis perbedaan fisik dan       12 Menit
 
  Processing          pekerjaan pada LKPD 1.
 
-  Inti — Verification    Perwakilan kelompok mempresentasikan hasil diskusi klasifikasi desa-kota,          10 Menit
+  Inti: Verification    Perwakilan kelompok mempresentasikan hasil diskusi klasifikasi desa-kota,          10 Menit
                      kelompok lain memberikan tanggapan.
 
-  Inti —              Guru membimbing siswa menyimpulkan perbedaan utama karakteristik alam dan     3 Menit
+  Inti:              Guru membimbing siswa menyimpulkan perbedaan utama karakteristik alam dan     3 Menit
  Generalization      mata pencaharian warga desa dan kota.
 
 Modul Ajar IPAS Kelas IV - Hilwa Salsabila (NPM: 248620610071)                                          Halaman 2
@@ -167,7 +167,7 @@ Tahapan             Deskripsi Kegiatan (Model Discovery Learning)               
 
                            3. Doa dan salam penutup.
 
-  D. Skenario Pembelajaran — Pertemuan 2: Interaksi Saling Ketergantungan Desa-Kota (2 JP / 70
+  D. Skenario Pembelajaran Pertemuan 2: Interaksi Saling Ketergantungan Desa-Kota (2 JP / 70
   Menit)
 
  Tahapan             Deskripsi Kegiatan (Model Discovery Learning)                            Waktu
@@ -179,24 +179,24 @@ Tahapan             Deskripsi Kegiatan (Model Discovery Learning)               
                            3. Guru menyampaikan alur kegiatan: diskusi LKPD 2, diagram ketergantungan
                         desa-kota, dan evaluasi sumatif.
 
-  Inti — Stimulasi     Guru memutarkan video singkat alur pendistribusian beras dari sawah desa sampai   4 Menit
+  Inti: Stimulasi     Guru memutarkan video singkat alur pendistribusian beras dari sawah desa sampai   4 Menit
                             dijual di supermarket kota.
 
-  Inti — Problem      Guru mengajukan Pertanyaan Pemantik 2: "Apa yang terjadi jika desa tidak lagi       2 Menit
+  Inti: Problem      Guru mengajukan Pertanyaan Pemantik 2: "Apa yang terjadi jika desa tidak lagi       2 Menit
  Statement           menyuplai makanan ke kota, atau kota tidak menyuplai mesin ke desa?"
 
-  Inti — Data           Peserta didik membaca Bahan Ajar Lampiran A tentang bentuk-bentuk interaksi dan   6 Menit
+  Inti: Data           Peserta didik membaca Bahan Ajar Lampiran A tentang bentuk-bentuk interaksi dan   6 Menit
 
  Collection          hubungan timbal balik antara desa dan kota.
 
-  Inti — Data         Kelompok mendiskusikan studi kasus pasokan pangan dan menyusun alur          10 Menit
+  Inti: Data         Kelompok mendiskusikan studi kasus pasokan pangan dan menyusun alur          10 Menit
 
  Processing          ketergantungan desa-kota pada LKPD 2.
 
-  Inti — Verification    Setiap kelompok menempelkan Diagram Ketergantungan di papan pajangan dan     12 Menit
+  Inti: Verification    Setiap kelompok menempelkan Diagram Ketergantungan di papan pajangan dan     12 Menit
                      melakukan kegiatan Gallery Walk.
 
-  Inti —              Guru mengonfirmasi bahwa desa dan kota saling membutuhkan dan tidak bisa       3 Menit
+  Inti:              Guru mengonfirmasi bahwa desa dan kota saling membutuhkan dan tidak bisa       3 Menit
  Generalization         berdiri sendiri.
 
  Evaluasi Sumatif     Peserta didik mengerjakan Tes Evaluasi Sumatif (10 pilihan ganda & 2 uraian)        20 Menit
@@ -672,8 +672,8 @@ LAMPIRAN E: GLOSARIUM
 
  4. Soekanto, Soerjono. (2012). Sosiologi Suatu Pengantar. Jakarta: PT RajaGrafindo Persada.
 
-                Modul Ajar IPAS Kelas IV SD — Kurikulum Merdeka Tahun Ajaran 2026/2027
+                Modul Ajar IPAS Kelas IV SD, Kurikulum Merdeka Tahun Ajaran 2026/2027
 
-  Disusun Oleh: Hilwa Salsabila (NPM: 248620610071) — Program Studi Pendidikan Guru Sekolah Dasar (PGSD)
+  Disusun Oleh: Hilwa Salsabila (NPM: 248620610071), Program Studi Pendidikan Guru Sekolah Dasar (PGSD)
 
 Modul Ajar IPAS Kelas IV - Hilwa Salsabila (NPM: 248620610071)                                         Halaman 12

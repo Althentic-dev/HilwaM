@@ -97,7 +97,7 @@ export const scenarios: Scenario[] = [
       },
       {
         id: 'p1-stimulasi',
-        phase: 'Inti — Stimulasi',
+        phase: 'Inti: Stimulasi',
         durationMinutes: 5,
         description: [
           'Peserta didik mengamati kartu gambar fasilitas, suasana, dan ragam pekerjaan di pedesaan serta perkotaan.',
@@ -105,7 +105,7 @@ export const scenarios: Scenario[] = [
       },
       {
         id: 'p1-problem',
-        phase: 'Inti — Problem Statement',
+        phase: 'Inti: Problem Statement',
         durationMinutes: 3,
         description: [
           'Guru mengajukan masalah: “Mengapa mata pencaharian orang desa mayoritas bertani, sedangkan orang kota banyak bekerja di kantor dan pabrik?”',
@@ -113,7 +113,7 @@ export const scenarios: Scenario[] = [
       },
       {
         id: 'p1-collection',
-        phase: 'Inti — Data Collection',
+        phase: 'Inti: Data Collection',
         durationMinutes: 17,
         description: [
           'Kelompok berdiskusi mengelompokkan kartu gambar profesi dan suasana lingkungan ke dalam kolom “Masyarakat Desa” atau “Masyarakat Kota”.',
@@ -121,7 +121,7 @@ export const scenarios: Scenario[] = [
       },
       {
         id: 'p1-processing',
-        phase: 'Inti — Data Processing',
+        phase: 'Inti: Data Processing',
         durationMinutes: 12,
         description: [
           'Peserta didik mendiskusikan dan melengkapi tabel analisis perbedaan fisik dan pekerjaan pada LKPD 1.',
@@ -129,7 +129,7 @@ export const scenarios: Scenario[] = [
       },
       {
         id: 'p1-verification',
-        phase: 'Inti — Verification',
+        phase: 'Inti: Verification',
         durationMinutes: 10,
         description: [
           'Perwakilan kelompok mempresentasikan hasil diskusi klasifikasi desa-kota, kelompok lain memberikan tanggapan.',
@@ -137,7 +137,7 @@ export const scenarios: Scenario[] = [
       },
       {
         id: 'p1-generalization',
-        phase: 'Inti — Generalization',
+        phase: 'Inti: Generalization',
         durationMinutes: 3,
         description: [
           'Guru membimbing siswa menyimpulkan perbedaan utama karakteristik alam dan mata pencaharian warga desa dan kota.',
@@ -172,7 +172,7 @@ export const scenarios: Scenario[] = [
       },
       {
         id: 'p2-stimulasi',
-        phase: 'Inti — Stimulasi',
+        phase: 'Inti: Stimulasi',
         durationMinutes: 4,
         description: [
           'Guru memutarkan video singkat alur pendistribusian beras dari sawah desa sampai dijual di supermarket kota.',
@@ -180,7 +180,7 @@ export const scenarios: Scenario[] = [
       },
       {
         id: 'p2-problem',
-        phase: 'Inti — Problem Statement',
+        phase: 'Inti: Problem Statement',
         durationMinutes: 2,
         description: [
           'Guru mengajukan Pertanyaan Pemantik 2: “Apa yang terjadi jika desa tidak lagi menyuplai makanan ke kota, atau kota tidak menyuplai mesin ke desa?”',
@@ -188,7 +188,7 @@ export const scenarios: Scenario[] = [
       },
       {
         id: 'p2-collection',
-        phase: 'Inti — Data Collection',
+        phase: 'Inti: Data Collection',
         durationMinutes: 6,
         description: [
           'Peserta didik membaca Bahan Ajar Lampiran A tentang bentuk-bentuk interaksi dan hubungan timbal balik antara desa dan kota.',
@@ -196,7 +196,7 @@ export const scenarios: Scenario[] = [
       },
       {
         id: 'p2-processing',
-        phase: 'Inti — Data Processing',
+        phase: 'Inti: Data Processing',
         durationMinutes: 10,
         description: [
           'Kelompok mendiskusikan studi kasus pasokan pangan dan menyusun alur ketergantungan desa-kota pada LKPD 2.',
@@ -204,7 +204,7 @@ export const scenarios: Scenario[] = [
       },
       {
         id: 'p2-verification',
-        phase: 'Inti — Verification',
+        phase: 'Inti: Verification',
         durationMinutes: 12,
         description: [
           'Setiap kelompok menempelkan Diagram Ketergantungan di papan pajangan dan melakukan kegiatan Gallery Walk.',
@@ -212,7 +212,7 @@ export const scenarios: Scenario[] = [
       },
       {
         id: 'p2-generalization',
-        phase: 'Inti — Generalization',
+        phase: 'Inti: Generalization',
         durationMinutes: 3,
         description: [
           'Guru mengonfirmasi bahwa desa dan kota saling membutuhkan dan tidak bisa berdiri sendiri.',
