@@ -23,6 +23,8 @@
   --color-info-soft: #dee9ee;
   --color-overlay: rgba(14, 32, 24, 0.55);
   --color-focus: #b7791f;
+  --color-scrollbar-thumb: #b9c7be;
+  --color-scrollbar-thumb-hover: #104c3b;
 
   --radius-sm: 10px;
   --radius-md: 16px;

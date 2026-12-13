@@ -368,17 +368,21 @@ export function SettingsPage() {
             <Button size="sm" onClick={() => void handleExport()} leftIcon={<AppIcon name="download" size={15} />}>
               Ekspor cadangan
             </Button>
-            <label className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-[var(--radius-sm)] border-2 border-primary/25 bg-surface px-3.5 text-sm font-bold text-primary transition hover:border-primary hover:bg-primary-soft/60">
-              <AppIcon name="upload" size={15} />
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() => fileInputRef.current?.click()}
+              leftIcon={<AppIcon name="upload" size={15} />}
+            >
               Pilih file impor
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept="application/json,.json"
-                className="sr-only"
-                onChange={(event) => void handleFile(event.target.files?.[0])}
-              />
-            </label>
+            </Button>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="application/json,.json"
+              className="hidden"
+              onChange={(event) => void handleFile(event.target.files?.[0])}
+            />
           </div>
 
           {importError && (

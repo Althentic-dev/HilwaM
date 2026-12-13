@@ -5,7 +5,10 @@ import { Card } from '@/components/ui/Card'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
 import { AppIcon } from '@/components/ui/AppIcon'
-import { Input, Label, Textarea } from '@/components/ui/FormControls'
+import { Label, Textarea } from '@/components/ui/FormControls'
+import { Checkbox } from '@/components/ui/Checkbox'
+import { NumberStepper } from '@/components/ui/NumberStepper'
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/Accordion'
 import { SimpleSelect } from '@/components/ui/Select'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/Tabs'
 import { LoadingSkeleton, EmptyState } from '@/components/ui/States'
@@ -142,31 +145,35 @@ function WorksheetReviewCard({
           </dl>
 
           {submission.worksheetKey === lkpd3.key && (
-            <details className="rounded-[var(--radius-sm)] bg-accent-soft/50 p-2.5 text-xs text-text">
-              <summary className="cursor-pointer font-bold text-primary">Rubrik karya LKPD 3</summary>
-              <ul className="mt-1 space-y-1 text-text-muted">
-                {karyaRubric.map((row) => (
-                  <li key={row.aspect}>
-                    <strong className="text-text">{row.aspect}:</strong>{' '}
-                    {row.levels.map((level) => `${level.score} = ${level.description}`).join(' • ')}
-                  </li>
-                ))}
-              </ul>
-            </details>
+            <Accordion type="single" collapsible>
+              <AccordionItem value="rubric" className="border-0 bg-accent-soft/50">
+                <AccordionTrigger className="px-2.5 py-2 text-xs">Rubrik karya LKPD 3</AccordionTrigger>
+                <AccordionContent className="text-xs">
+                  <ul className="space-y-1 text-text-muted">
+                    {karyaRubric.map((row) => (
+                      <li key={row.aspect}>
+                        <strong className="text-text">{row.aspect}:</strong>{' '}
+                        {row.levels.map((level) => `${level.score} = ${level.description}`).join('; ')}
+                      </li>
+                    ))}
+                  </ul>
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
           )}
 
-          <div className="grid gap-2 sm:grid-cols-[120px_1fr]">
+          <div className="grid gap-2 sm:grid-cols-[130px_1fr]">
             <div>
               <Label htmlFor={`score-${submission.id}`} className="mb-1 block text-xs">
                 Skor guru (0–100)
               </Label>
-              <Input
+              <NumberStepper
                 id={`score-${submission.id}`}
-                type="number"
+                label="Skor guru"
+                value={score}
+                onChange={setScore}
                 min={0}
                 max={100}
-                value={score}
-                onChange={(event) => setScore(event.target.value)}
               />
             </div>
             <div>
@@ -294,17 +301,24 @@ function AttemptReviewCard({
                 { label: 'Lingkungan fisik', value: fisik, set: setFisik },
                 { label: 'Pekerjaan', value: pekerjaan, set: setPekerjaan },
                 { label: 'Hubungan sosial', value: sosial, set: setSosial },
-              ].map((criterion) => (
-                <label key={criterion.label} className="flex min-h-11 cursor-pointer items-center gap-2 rounded-[var(--radius-sm)] bg-surface px-2.5 text-sm">
-                  <input
-                    type="checkbox"
-                    checked={criterion.value}
-                    onChange={(event) => criterion.set(event.target.checked)}
-                    className="h-4 w-4 accent-[var(--color-primary)]"
-                  />
-                  {criterion.label}
-                </label>
-              ))}
+              ].map((criterion) => {
+                const criterionId = `essay1-${attempt.id}-${criterion.label}`
+                return (
+                  <div
+                    key={criterion.label}
+                    className="flex min-h-11 items-center gap-2 rounded-[var(--radius-sm)] bg-surface px-2.5 text-sm"
+                  >
+                    <Checkbox
+                      id={criterionId}
+                      checked={criterion.value}
+                      onCheckedChange={(checked) => criterion.set(checked === true)}
+                    />
+                    <label htmlFor={criterionId} className="cursor-pointer">
+                      {criterion.label}
+                    </label>
+                  </div>
+                )
+              })}
             </div>
           </fieldset>
 
