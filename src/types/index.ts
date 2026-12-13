@@ -3,6 +3,7 @@ export type WorksheetStatus = 'draft' | 'submitted' | 'reviewed'
 export type AssessmentStatus = 'in_progress' | 'submitted' | 'graded'
 export type Region = 'desa' | 'kota'
 export type OptionKey = 'A' | 'B' | 'C' | 'D'
+export type GameKey = 'wheel' | 'detective' | 'matching' | 'quiz'
 
 export interface LocalProfile {
   id: string
@@ -88,6 +89,17 @@ export interface AppSetting {
   updatedAt: string
 }
 
+export interface GameProgress {
+  id: string
+  profileId: string
+  gameKey: GameKey
+  bestStars: number
+  bestScore: number
+  plays: number
+  lastPlayedAt: string
+  updatedAt: string
+}
+
 export interface BackupFile {
   app: 'petualangan-interaksi-sosial'
   schemaVersion: number
@@ -99,6 +111,7 @@ export interface BackupFile {
     assessmentAttempts: AssessmentAttempt[]
     reflections: ReflectionRecord[]
     appSettings: AppSetting[]
+    gameProgress: GameProgress[]
   }
 }
 

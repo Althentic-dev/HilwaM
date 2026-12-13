@@ -19,6 +19,7 @@ import {
 } from '@/db/repositories/assessments'
 import { getReflection, saveReflection } from '@/db/repositories/reflections'
 import { getSetting, setSetting } from '@/db/repositories/settings'
+import { recordGameResult } from '@/db/repositories/games'
 import { buildBackup, importBackup, parseBackupText } from '@/db/backup'
 import { multipleChoiceQuestions } from '@/content/assessment'
 import type { AssessmentAnswers } from '@/types'
@@ -145,6 +146,10 @@ describe('backup export → import', () => {
     )
     const attempt = await getOrCreateAttempt(profile.id, source)
     await saveAttemptAnswers(attempt.id, correctAnswers, source)
+    await recordGameResult(
+      { profileId: profile.id, gameKey: 'quiz', stars: 2, score: 70 },
+      source,
+    )
 
     const backup = await buildBackup(source)
     const parsed = parseBackupText(JSON.stringify(backup))
@@ -156,6 +161,7 @@ describe('backup export → import', () => {
     expect(await target.learningProgress.count()).toBe(1)
     expect(await target.worksheetSubmissions.count()).toBe(1)
     expect(await target.assessmentAttempts.count()).toBe(1)
+    expect(await target.gameProgress.count()).toBe(1)
     expect((await listProfiles(target))[0].displayName).toBe('Siswa')
   })
 

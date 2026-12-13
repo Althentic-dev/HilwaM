@@ -16,7 +16,7 @@ Single-package React 19 + TypeScript (strict) + Vite PWA for an Indonesian grade
 ## Architecture
 - `src/app/router.tsx` is the route map: `HashRouter` with lazy-loaded pages; `AppShell` wraps every route except `/`.
 - `src/app/ProfileProvider.tsx` + `profile-context.ts` own the active local profile shared by all pages.
-- `src/db/database.ts` is the only Dexie database (`LearningAppDatabase`, currently schema v2). Components must never access IndexedDB/Dexie directly; use `src/db/repositories/*`.
+- `src/db/database.ts` is the only Dexie database (`LearningAppDatabase`, currently schema v3). Components must never access IndexedDB/Dexie directly; use `src/db/repositories/*`.
 - `src/db/backup.ts` handles versioned JSON export/import with Zod validation and a 5 MB cap. When changing a stored record shape, update the Zod schemas, bump `BACKUP_SCHEMA_VERSION` for incompatible changes, and extend the backup tests.
 - `src/content/*` is static bundled lesson data. Never persist lesson text, questions, or answer keys as user records in IndexedDB.
 - `src/lib/scoring.ts` owns scoring and rounding. Keep raw essay points; the final total rounds half-up and is capped at 100.

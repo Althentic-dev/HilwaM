@@ -2,6 +2,7 @@ import Dexie, { type Table } from 'dexie'
 import type {
   AppSetting,
   AssessmentAttempt,
+  GameProgress,
   LearningProgress,
   LocalProfile,
   ReflectionRecord,
@@ -15,6 +16,7 @@ export const DATABASE_NAME = 'petualangan-interaksi-sosial'
  * v1: initial stores from SPEC.md
  * v2: adds useful indexes (submittedAt) and normalizes legacy rows that were
  *     missing status/updatedAt/answers fields.
+ * v3: adds gameProgress for Media Digital star collection.
  */
 export class LearningAppDatabase extends Dexie {
   localProfiles!: Table<LocalProfile, string>
@@ -23,6 +25,7 @@ export class LearningAppDatabase extends Dexie {
   assessmentAttempts!: Table<AssessmentAttempt, string>
   reflections!: Table<ReflectionRecord, string>
   appSettings!: Table<AppSetting, string>
+  gameProgress!: Table<GameProgress, string>
 
   constructor(name: string = DATABASE_NAME) {
     super(name)
@@ -65,6 +68,10 @@ export class LearningAppDatabase extends Dexie {
             if (!row.createdAt) row.createdAt = fallbackNow
           })
       })
+
+    this.version(3).stores({
+      gameProgress: 'id, profileId, gameKey, [profileId+gameKey], bestStars, updatedAt',
+    })
   }
 }
 

@@ -53,7 +53,7 @@ describe('migrasi skema IndexedDB', () => {
 
     const upgraded = new LearningAppDatabase(name)
     await upgraded.open()
-    expect(upgraded.verno).toBe(2)
+    expect(upgraded.verno).toBe(3)
 
     const profile = await upgraded.localProfiles.get('p1')
     expect(profile?.displayName).toBe('Siswa Lama')
@@ -73,6 +73,19 @@ describe('migrasi skema IndexedDB', () => {
       .equals(['p1', 'lkpd-1'])
       .first()
     expect(byCompound?.id).toBe('w1')
+
+    // v3 adds the Media Digital store without disturbing older rows.
+    await upgraded.gameProgress.add({
+      id: 'g1',
+      profileId: 'p1',
+      gameKey: 'quiz',
+      bestStars: 2,
+      bestScore: 75,
+      plays: 1,
+      lastPlayedAt: '2026-01-03T00:00:00.000Z',
+      updatedAt: '2026-01-03T00:00:00.000Z',
+    })
+    expect((await upgraded.gameProgress.get('g1'))?.bestStars).toBe(2)
 
     upgraded.close()
   })

@@ -1,4 +1,5 @@
 export * from './assessments'
+export * from './games'
 export * from './profiles'
 export * from './progress'
 export * from './reflections'
