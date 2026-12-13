@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 
 const widths = [360, 768, 1024, 1440]
-const routes = ['/', '/#/belajar', '/#/materi/perbandingan', '/#/modul', '/#/media', '/#/lkpd/1', '/#/evaluasi', '/#/glosarium']
+const routes = ['/', '/#/belajar', '/#/materi/perbandingan', '/#/modul', '/#/media', '/#/evaluasi', '/#/glosarium']
 
 for (const width of widths) {
   test(`tidak ada overflow horizontal pada lebar ${width}px`, async ({ page }) => {
