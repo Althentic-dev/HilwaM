@@ -1,0 +1,50 @@
+:root {
+  /* Design tokens from DESIGN.md */
+  --color-bg: #f4efe4;
+  --color-surface: #fffcf5;
+  --color-surface-muted: #eae2d2;
+  --color-primary: #104c3b;
+  --color-primary-strong: #083b2e;
+  --color-primary-soft: #dce9df;
+  --color-accent: #e9b949;
+  --color-accent-hover: #d9a832;
+  --color-text: #1e2924;
+  --color-text-muted: #68736b;
+  --color-border: #d9d3c7;
+  --color-success: #397a56;
+  --color-warning: #b7791f;
+  --color-danger: #b64b43;
+  --color-info: #547c91;
+
+  /* Supporting tokens */
+  --color-accent-soft: #f8ecc9;
+  --color-danger-soft: #f5e0dd;
+  --color-success-soft: #dcebe1;
+  --color-info-soft: #dee9ee;
+  --color-overlay: rgba(14, 32, 24, 0.55);
+  --color-focus: #b7791f;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --shadow-card: 0 8px 24px rgba(25, 45, 35, 0.08);
+  --shadow-popover: 0 16px 40px rgba(20, 35, 28, 0.16);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  --font-sans: 'Nunito Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --header-height: 64px;
+  --bottom-nav-height: 64px;
+
+  color-scheme: light;
+}
