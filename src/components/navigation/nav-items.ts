@@ -17,6 +17,7 @@ export const primaryNav: NavItem[] = [
 ]
 
 export const secondaryNav: NavItem[] = [
+  { to: '/media', label: 'Media Digital', icon: 'gamepad' },
   { to: '/modul', label: 'Modul Ajar', icon: 'book-marked' },
   { to: '/hasil', label: 'Hasil', icon: 'trophy' },
   { to: '/refleksi', label: 'Refleksi', icon: 'notebook' },

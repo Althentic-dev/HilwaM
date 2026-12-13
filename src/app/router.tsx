@@ -27,6 +27,23 @@ const ModuleOverviewPage = lazy(() =>
     default: module.ModuleOverviewPage,
   })),
 )
+const MediaHubPage = lazy(() =>
+  import('@/features/media/MediaHubPage').then((module) => ({ default: module.MediaHubPage })),
+)
+const MediaGamePage = lazy(() =>
+  import('@/features/media/MediaGamePage').then((module) => ({ default: module.MediaGamePage })),
+)
+const QuizGamePage = lazy(() =>
+  import('@/features/media/QuizGamePage').then((module) => ({ default: module.QuizGamePage })),
+)
+const StarCollectionPage = lazy(() =>
+  import('@/features/media/StarCollectionPage').then((module) => ({
+    default: module.StarCollectionPage,
+  })),
+)
+const CertificatePage = lazy(() =>
+  import('@/features/media/CertificatePage').then((module) => ({ default: module.CertificatePage })),
+)
 const ActivityMeeting1Page = lazy(() =>
   import('@/features/activities/ActivityMeeting1Page').then((module) => ({
     default: module.ActivityMeeting1Page,
@@ -100,6 +117,12 @@ export function AppRouter() {
             <Route path="/materi/perbandingan" element={<MaterialComparisonPage />} />
             <Route path="/materi/interdependensi" element={<MaterialInterdependencePage />} />
             <Route path="/modul" element={<ModuleOverviewPage />} />
+
+            <Route path="/media" element={<MediaHubPage />} />
+            <Route path="/media/game/:gameKey" element={<MediaGamePage />} />
+            <Route path="/media/kuis" element={<QuizGamePage />} />
+            <Route path="/media/bintang" element={<StarCollectionPage />} />
+            <Route path="/media/sertifikat" element={<CertificatePage />} />
 
             <Route path="/aktivitas" element={<Navigate to="/aktivitas/pertemuan-1" replace />} />
             <Route path="/aktivitas/pertemuan-1" element={<ActivityMeeting1Page />} />

@@ -16,7 +16,7 @@ export function BottomNav({ onOpenMore }: { onOpenMore: () => void }) {
   return (
     <nav
       aria-label="Navigasi bawah"
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-border/70 bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-30 border-t border-border/70 bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden print:hidden"
     >
       <ul className="mx-auto flex h-16 max-w-lg items-stretch justify-around px-1">
         {bottomNav.map((item) => (
