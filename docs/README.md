@@ -2,6 +2,10 @@
 
 Paket ini berisi konversi modul PDF dan dokumentasi implementasi aplikasi.
 
+## Catatan arsip
+
+Dokumen di folder ini mendokumentasikan modul dan rancangan awal. Fitur LKPD digital telah dihapus dari aplikasi pada rilis 2.0.0; bagian LKPD di sini dipertahankan sebagai arsip sumber pembelajaran.
+
 - `MODUL_AJAR.md`: konversi teks PDF 12 halaman dengan pemisah halaman.
 - `ARCHITECTURE.md`, `CONTEXT.md`, `PRD.md`, `DESIGN.md`, `SPEC.md`, `WORKFLOW.md`: dokumentasi produk dan teknis.
 - `OPENCODE_PROMPT.md`: master prompt implementasi.

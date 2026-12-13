@@ -6,7 +6,7 @@ import { formatFileStamp } from '@/lib/dates'
 import { nowIso } from '@/lib/ids'
 import type { BackupFile } from '@/types'
 
-export const BACKUP_SCHEMA_VERSION = 2
+export const BACKUP_SCHEMA_VERSION = 3
 export const MAX_BACKUP_BYTES = 5 * 1024 * 1024
 export const BACKUP_APP_ID = 'petualangan-interaksi-sosial' as const
 
@@ -22,15 +22,6 @@ export class BackupValidationError extends Error {
 
 const idString = z.string().min(1).max(200)
 const isoString = z.string().min(1).max(60)
-
-const answerValueSchema = z.union([
-  z.string().max(3_000_000),
-  z.number(),
-  z.boolean(),
-  z.null(),
-  z.array(z.string().max(1000)).max(200),
-  z.record(z.string().max(200), z.string().max(5000)),
-])
 
 const profileSchema = z
   .object({
@@ -50,20 +41,6 @@ const progressSchema = z
     status: z.enum(['not_started', 'in_progress', 'completed']),
     progressPercent: z.number().min(0).max(100),
     updatedAt: isoString,
-  })
-  .strict()
-
-const worksheetSchema = z
-  .object({
-    id: idString,
-    profileId: idString,
-    worksheetKey: z.string().min(1).max(100),
-    answers: z.record(z.string().max(200), answerValueSchema),
-    status: z.enum(['draft', 'submitted', 'reviewed']),
-    submittedAt: isoString.optional(),
-    updatedAt: isoString,
-    teacherScore: z.number().min(0).max(100).optional(),
-    teacherNotes: z.string().max(5000).optional(),
   })
   .strict()
 
@@ -133,13 +110,14 @@ const gameProgressSchema = z
 const backupSchema = z
   .object({
     app: z.literal(BACKUP_APP_ID),
-    schemaVersion: z.union([z.literal(1), z.literal(BACKUP_SCHEMA_VERSION)]),
+    schemaVersion: z.union([z.literal(1), z.literal(2), z.literal(BACKUP_SCHEMA_VERSION)]),
     exportedAt: isoString,
     data: z
       .object({
         localProfiles: z.array(profileSchema).max(5000),
         learningProgress: z.array(progressSchema).max(50000),
-        worksheetSubmissions: z.array(worksheetSchema).max(50000),
+        // Legacy LKPD data from v1/v2 backups: validated as an array, then discarded.
+        worksheetSubmissions: z.array(z.unknown()).max(50000).optional(),
         assessmentAttempts: z.array(attemptSchema).max(50000),
         reflections: z.array(reflectionSchema).max(50000),
         appSettings: z.array(settingSchema).max(5000),
@@ -151,11 +129,10 @@ const backupSchema = z
 
 export async function buildBackup(database: LearningAppDatabase = db): Promise<BackupFile> {
   return guardDb(async () => {
-    const [localProfiles, learningProgress, worksheetSubmissions, assessmentAttempts, reflections, appSettings, gameProgress] =
+    const [localProfiles, learningProgress, assessmentAttempts, reflections, appSettings, gameProgress] =
       await Promise.all([
         database.localProfiles.toArray(),
         database.learningProgress.toArray(),
-        database.worksheetSubmissions.toArray(),
         database.assessmentAttempts.toArray(),
         database.reflections.toArray(),
         database.appSettings.toArray(),
@@ -168,7 +145,6 @@ export async function buildBackup(database: LearningAppDatabase = db): Promise<B
       data: {
         localProfiles,
         learningProgress,
-        worksheetSubmissions,
         assessmentAttempts,
         reflections,
         appSettings,
@@ -220,11 +196,20 @@ export function parseBackupText(text: string): BackupFile {
     )
   }
 
+  const data = parsed.data.data
   return {
-    ...parsed.data,
+    app: parsed.data.app,
     schemaVersion: BACKUP_SCHEMA_VERSION,
-    data: { ...parsed.data.data, gameProgress: parsed.data.data.gameProgress ?? [] },
-  } as BackupFile
+    exportedAt: parsed.data.exportedAt,
+    data: {
+      localProfiles: data.localProfiles,
+      learningProgress: data.learningProgress,
+      assessmentAttempts: data.assessmentAttempts,
+      reflections: data.reflections,
+      appSettings: data.appSettings,
+      gameProgress: data.gameProgress ?? [],
+    },
+  }
 }
 
 export async function readBackupFile(file: File): Promise<BackupFile> {
@@ -250,7 +235,6 @@ type StoreName = keyof BackupFile['data']
 const STORE_NAMES: StoreName[] = [
   'localProfiles',
   'learningProgress',
-  'worksheetSubmissions',
   'assessmentAttempts',
   'reflections',
   'appSettings',
@@ -284,7 +268,6 @@ export async function importBackup(
       [
         database.localProfiles,
         database.learningProgress,
-        database.worksheetSubmissions,
         database.assessmentAttempts,
         database.reflections,
         database.appSettings,

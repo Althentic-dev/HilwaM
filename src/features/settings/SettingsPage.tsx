@@ -403,7 +403,7 @@ export function SettingsPage() {
               <p className="text-xs font-extrabold text-primary">File siap diimpor: {pendingFileName}</p>
               <p className="mt-0.5 text-[11px] text-text-muted">
                 Dibuat {formatDateTime(pendingBackup.exportedAt)} • {pendingBackup.data.localProfiles.length} profil •{' '}
-                {pendingBackup.data.worksheetSubmissions.length} LKPD • {pendingBackup.data.assessmentAttempts.length} evaluasi •{' '}
+                {pendingBackup.data.assessmentAttempts.length} evaluasi •{' '}
                 {pendingBackup.data.gameProgress.length} progres game
               </p>
               <fieldset className="mt-2">
@@ -455,7 +455,7 @@ export function SettingsPage() {
             <AppIcon name="alert-triangle" size={18} /> Hapus semua data lokal
           </h2>
           <p className="text-xs leading-relaxed text-text-muted">
-            Menghapus profil, progres, LKPD, evaluasi, dan refleksi pada browser ini. Tindakan ini
+            Menghapus profil, progres, evaluasi, refleksi, dan bintang Media Digital pada browser ini. Tindakan ini
             tidak dapat dibatalkan. Ekspor cadangan terlebih dahulu jika data masih dibutuhkan.
           </p>
           <Button size="sm" variant="destructive" className="mt-3" onClick={() => setConfirmDeleteOpen(true)} leftIcon={<AppIcon name="trash" size={15} />}>
@@ -542,7 +542,7 @@ export function SettingsPage() {
         description={
           <div className="space-y-1.5">
             <p>
-              Seluruh profil, progres, jawaban LKPD, evaluasi, dan refleksi pada browser ini akan
+              Seluruh profil, progres, jawaban evaluasi, refleksi, dan bintang Media Digital pada browser ini akan
               dihapus permanen. Tindakan ini tidak dapat dibatalkan.
             </p>
             <p className="font-bold text-danger">Sudah membuat cadangan? Jika belum, batalkan dan ekspor terlebih dahulu.</p>

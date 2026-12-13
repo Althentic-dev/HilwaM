@@ -74,7 +74,6 @@ export const saranaPrasarana = {
     'Spidol warna',
     'Gunting',
     'Lem kertas',
-    'Lembar Kerja Peserta Didik (LKPD)',
     'Gambar tempel berbagai jenis profesi dan fasilitas umum',
   ],
 }
@@ -124,7 +123,7 @@ export const scenarios: Scenario[] = [
         phase: 'Inti: Data Processing',
         durationMinutes: 12,
         description: [
-          'Peserta didik mendiskusikan dan melengkapi tabel analisis perbedaan fisik dan pekerjaan pada LKPD 1.',
+          'Peserta didik mendiskusikan dan melengkapi tabel analisis perbedaan fisik dan pekerjaan pada aktivitas Pertemuan 1.',
         ],
       },
       {
@@ -167,7 +166,7 @@ export const scenarios: Scenario[] = [
         description: [
           'Salam, doa bersama, dan mengecek kesiapan belajar kelas.',
           'Review singkat materi Pertemuan 1 dan pembahasan tugas rumah tentang asal bahan makanan.',
-          'Guru menyampaikan alur kegiatan: diskusi LKPD 2, diagram ketergantungan desa-kota, dan evaluasi sumatif.',
+          'Guru menyampaikan alur kegiatan: diskusi studi kasus, diagram ketergantungan desa-kota, dan evaluasi sumatif.',
         ],
       },
       {
@@ -199,7 +198,7 @@ export const scenarios: Scenario[] = [
         phase: 'Inti: Data Processing',
         durationMinutes: 10,
         description: [
-          'Kelompok mendiskusikan studi kasus pasokan pangan dan menyusun alur ketergantungan desa-kota pada LKPD 2.',
+          'Kelompok mendiskusikan studi kasus pasokan pangan dan menyusun alur ketergantungan desa-kota.',
         ],
       },
       {
@@ -249,7 +248,7 @@ export const rencanaAsesmen = [
     title: 'Asesmen Formatif',
     timing: 'Selama pembelajaran',
     description:
-      'Observasi keaktifan diskusi kelompok, penilaian unjuk kerja presentasi/gallery walk, serta penilaian hasil LKPD 1 dan LKPD 2.',
+      'Observasi keaktifan diskusi kelompok, penilaian unjuk kerja presentasi/gallery walk, serta penilaian hasil diskusi kelompok.',
   },
   {
     title: 'Asesmen Sumatif',
@@ -259,7 +258,7 @@ export const rencanaAsesmen = [
   {
     title: 'Pengayaan',
     timing: 'Setelah tuntas',
-    description: 'Peserta didik yang telah tuntas membuat Maket / Gambar Miniatur “Hubungan Desa dan Kota” (LKPD 3).',
+    description: 'Peserta didik yang telah tuntas membuat Maket / Gambar Miniatur “Hubungan Desa dan Kota”.',
   },
   {
     title: 'Remedial',

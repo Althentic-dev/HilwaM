@@ -38,7 +38,7 @@ export const multipleChoiceQuestions: MultipleChoiceQuestion[] = [
     ],
     answer: 'B',
     explanation:
-      'Pembahasan tambahan: kunci LKPD 1 juga menyebut kota memiliki fasilitas dan sarana industri/jasa yang kompleks.',
+      'Pembahasan tambahan: modul menyebut kota memiliki fasilitas dan sarana industri/jasa yang kompleks.',
   },
   {
     id: 4,

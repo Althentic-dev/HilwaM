@@ -16,7 +16,7 @@ import { FlowChain } from '@/components/learning/FlowChain'
 import { DiscoveryStepCard } from '@/components/learning/DiscoveryStepCard'
 import { LessonFooter } from '@/components/learning/LessonFooter'
 import { scenarios } from '@/content/module'
-import { lkpd2 } from '@/content/worksheets'
+import { studiKasusKotaPermata } from '@/content/lessons'
 
 const scenario = scenarios[1]
 
@@ -128,15 +128,15 @@ export function ActivityMeeting2Page() {
 
         <DiscoveryStepCard step={4} phase="Data Processing" durationMinutes={10}>
           <p className="text-sm leading-relaxed text-text">
-            Diskusikan studi kasus <strong>Kota Permata dan Desa Hijau</strong>, lalu isi LKPD 2:
-            analisis pasokan, pencocokan kebutuhan, dan kesimpulan interdependensi.
+            Diskusikan studi kasus <strong>Kota Permata dan Desa Hijau</strong>, lalu susun alur
+            ketergantungan desa-kota di buku catatan atau papan tulis kelompokmu.
           </p>
           <blockquote className="mt-2 rounded-[var(--radius-md)] border-l-4 border-accent bg-bg/70 p-3 text-sm leading-relaxed text-text-muted italic">
-            “{lkpd2.caseStudy}”
+            “{studiKasusKotaPermata.text}”
           </blockquote>
           <Button asChild className="mt-2" size="sm">
-            <Link to="/lkpd/2">
-              Buka LKPD 2 <AppIcon name="arrow-right" size={15} />
+            <Link to="/materi/interdependensi">
+              Bandingkan dengan materi <AppIcon name="arrow-right" size={15} />
             </Link>
           </Button>
         </DiscoveryStepCard>
@@ -221,7 +221,7 @@ export function ActivityMeeting2Page() {
         </DiscoveryStepCard>
       </ol>
 
-      <LessonFooter contentKey="aktivitas:pertemuan-2" nextTo="/lkpd/2" nextLabel="Kerjakan LKPD 2" />
+      <LessonFooter contentKey="aktivitas:pertemuan-2" nextTo="/evaluasi" nextLabel="Kerjakan evaluasi" />
     </div>
   )
 }

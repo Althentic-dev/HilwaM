@@ -7,11 +7,6 @@ import {
 } from '@/db/repositories/profiles'
 import { getProgress, markContentCompleted, saveProgress } from '@/db/repositories/progress'
 import {
-  getWorksheetSubmission,
-  saveWorksheetDraft,
-  submitWorksheet,
-} from '@/db/repositories/worksheets'
-import {
   getOrCreateAttempt,
   gradeEssays,
   saveAttemptAnswers,
@@ -67,35 +62,6 @@ describe('repository profil dan progres', () => {
   })
 })
 
-describe('repository LKPD', () => {
-  it('menyimpan draft, mengirim, dan tidak kembali ke draft setelah terkirim', async () => {
-    const database = makeDb()
-    const profile = await ensureActiveProfile(database)
-
-    const draft = await saveWorksheetDraft(
-      { profileId: profile.id, worksheetKey: 'lkpd-1', answers: { 'a.a1': 'desa' } },
-      database,
-    )
-    expect(draft.status).toBe('draft')
-
-    const submitted = await submitWorksheet(
-      profile.id,
-      'lkpd-1',
-      { 'a.a1': 'desa' },
-      database,
-    )
-    expect(submitted.status).toBe('submitted')
-    expect(submitted.submittedAt).toBeTruthy()
-
-    const afterEdit = await saveWorksheetDraft(
-      { profileId: profile.id, worksheetKey: 'lkpd-1', answers: { 'a.a1': 'kota' } },
-      database,
-    )
-    expect(afterEdit.status).toBe('submitted')
-    expect((await getWorksheetSubmission(profile.id, 'lkpd-1', database))?.answers['a.a1']).toBe('kota')
-  })
-})
-
 describe('repository evaluasi', () => {
   it('menghitung PG, menyimpan, lalu menilai uraian secara manual', async () => {
     const database = makeDb()
@@ -140,10 +106,6 @@ describe('backup export → import', () => {
     const source = makeDb()
     const profile = await ensureActiveProfile(source)
     await markContentCompleted(profile.id, 'materi:pengantar', source)
-    await saveWorksheetDraft(
-      { profileId: profile.id, worksheetKey: 'lkpd-1', answers: { 'a.a1': 'desa' } },
-      source,
-    )
     const attempt = await getOrCreateAttempt(profile.id, source)
     await saveAttemptAnswers(attempt.id, correctAnswers, source)
     await recordGameResult(
@@ -159,7 +121,6 @@ describe('backup export → import', () => {
     expect(summary.mode).toBe('replace')
     expect(await target.localProfiles.count()).toBe(1)
     expect(await target.learningProgress.count()).toBe(1)
-    expect(await target.worksheetSubmissions.count()).toBe(1)
     expect(await target.assessmentAttempts.count()).toBe(1)
     expect(await target.gameProgress.count()).toBe(1)
     expect((await listProfiles(target))[0].displayName).toBe('Siswa')

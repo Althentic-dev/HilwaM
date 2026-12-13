@@ -99,6 +99,11 @@ export const kunciPerbandingan = [
   { aspect: 'Hubungan sosial', village: 'Kekeluargaan, gotong royong (paguyuban)', city: 'Cenderung individualistis (patembayan)' },
 ]
 
+export const studiKasusKotaPermata = {
+  title: 'Pasokan Sayur Segar untuk Kota Permata',
+  text: 'Kota Permata adalah kota besar yang dipenuhi gedung perkantoran. Setiap hari pukul 03.00 pagi, truk-truk dari Desa Hijau datang membawa ton beras, cabai, dan sayuran segar menuju pasar induk kota. Sebaliknya, saat kembali ke desa, truk tersebut membawa muatan pupuk buatan pabrik, pakaian jadi, serta alat-alat elektronik hasil produksi kota.',
+}
+
 /** Konten tambahan: bukan kutipan modul, disusun untuk membantu pemahaman siswa. */
 export const contohProfesi = {
   desa: ['Petani padi', 'Peternak sapi perah', 'Nelayan tradisional', 'Pengrajin bambu'],

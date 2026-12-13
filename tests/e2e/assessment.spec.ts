@@ -25,7 +25,6 @@ test('menyelesaikan evaluasi, lalu guru menilai uraian hingga nilai 100', async 
   await expect(page.getByTestId('total-score')).toContainText('80')
 
   await page.goto('/HilwaM/#/guru')
-  await page.getByRole('tab', { name: 'Evaluasi' }).click()
   await page.getByRole('button', { name: /lihat jawaban & nilai uraian/i }).first().click()
 
   const essay1Checkboxes = page.getByRole('checkbox')

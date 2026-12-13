@@ -1,6 +1,6 @@
 # Petualangan Interaksi Sosial
 
-Aplikasi web pembelajaran IPAS kelas IV SD (Fase B) tentang **Mengenal Perbedaan Kehidupan Masyarakat Desa dan Kota**. Aplikasi mengubah modul ajar menjadi materi digital, aktivitas Discovery Learning, LKPD, evaluasi sumatif, refleksi, glosarium, dan progres belajar yang tersimpan di perangkat.
+Aplikasi web pembelajaran IPAS kelas IV SD (Fase B) tentang **Mengenal Perbedaan Kehidupan Masyarakat Desa dan Kota**. Aplikasi mengubah modul ajar menjadi materi digital, aktivitas Discovery Learning, media digital, evaluasi sumatif, refleksi, glosarium, dan progres belajar yang tersimpan di perangkat.
 
 Disusun dari Modul Ajar IPAS Kurikulum Merdeka oleh **Hilwa Salsabila** (NPM 248620610071), Program Studi PGSD.
 
@@ -9,14 +9,11 @@ Disusun dari Modul Ajar IPAS Kurikulum Merdeka oleh **Hilwa Salsabila** (NPM 248
 - Landing page, peta perjalanan belajar, dan indikator progres.
 - Materi pengantar, perbandingan desa-kota pada 5 aspek, dan interdependensi dua arah.
 - Aktivitas Discovery Learning untuk Pertemuan 1 dan 2.
-- **LKPD 1**: klasifikasi 5 ciri lingkungan + 5 pekerjaan + 2 pertanyaan analisis.
-- **LKPD 2**: studi kasus Kota Permata/Desa Hijau, pencocokan, dan kesimpulan rumpang.
-- **LKPD 3 (pengayaan)**: kanvas gambar desa-kota + label, alur perdagangan, dan alternatif deskripsi teks.
 - Evaluasi sumatif **10 pilihan ganda + 2 uraian**, autosave, konfirmasi kirim.
 - Penilaian PG otomatis (8 poin/soal) dan uraian dinilai guru secara manual.
 - Hasil dengan rincian skor, kunci, dan pembahasan bertanda “tambahan”.
 - Refleksi siswa dan guru, glosarium 8 istilah, daftar pustaka.
-- **Mode Guru lokal**: meninjau LKPD, menilai uraian, rubrik karya, memberi umpan balik.
+- **Mode Guru lokal**: menilai uraian dan memberi umpan balik.
 - **Media Digital**: roda putar interaksi, detektif interaksi, cocokkan pasangan, kuis tantangan, koleksi bintang, sertifikat, dan sound toggle.
 - PWA installable + offline setelah cache awal.
 - Tidak ada akun, backend, analytics, atau sinkronisasi cloud.
@@ -51,8 +48,7 @@ Disusun dari Modul Ajar IPAS Kurikulum Merdeka oleh **Hilwa Salsabila** (NPM 248
 │   ├── components/
 │   │   ├── ui/              # komponen kustom (button, dialog, select, dll.)
 │   │   ├── navigation/      # sidebar, topbar, bottom nav
-│   │   ├── learning/        # ilustrasi, diagram, langkah Discovery
-│   │   └── worksheets/      # section, kanvas, layout LKPD
+│   │   └── learning/        # ilustrasi, diagram, langkah Discovery
 │   ├── content/             # materi statis dari MODUL_AJAR.md
 │   ├── db/                  # Dexie database, repository, backup JSON
 │   ├── features/            # halaman per domain
@@ -98,13 +94,12 @@ Seluruh data belajar disimpan di **IndexedDB** melalui Dexie (`petualangan-inter
 
 - `localProfiles`: profil lokal (nama panggilan, kelas opsional)
 - `learningProgress`: status dan persentase per bagian
-- `worksheetSubmissions`: jawaban LKPD, status, nilai guru
 - `assessmentAttempts`: jawaban evaluasi, skor, penilaian uraian
 - `reflections`: refleksi siswa/guru
 - `appSettings`: profil aktif dan pengaturan ringan
-- `gameProgress`: bintang, skor terbaik, dan jumlah main Media Digital (schema v3)
+- `gameProgress`: bintang, skor terbaik, dan jumlah main Media Digital
 
-Schema memiliki versi 1 → 2 (menambah index dan menormalkan record lama) serta diuji migrasinya. Tidak ada materi statis/kunci jawaban yang disimpan sebagai data pengguna.
+Schema Dexie dikelola dengan versioning (v1 → v4) dan migrasi teruji. Tidak ada materi statis/kunci jawaban yang disimpan sebagai data pengguna.
 
 **Batasan penting:** menghapus data situs/browser, memakai mode privat, berganti browser, atau berganti perangkat dapat menghilangkan data. Browser juga dapat menerapkan kuota/eviksi. Tidak ada backup otomatis.
 
@@ -147,10 +142,10 @@ npm run test:e2e
 npm run build
 ```
 
-- **Unit**: perhitungan skor (batas 0/80/100, pembulatan uraian), integritas konten (10 PG, kunci, 5+5 LKPD, 8 glosarium), validasi backup.
-- **Database**: repository Dexie, round-trip export/import, merge vs replace, penolakan file invalid, migrasi v1→v2 dengan data lama.
-- **Komponen**: `RegionChoice`, `ClassifyCards`, `SaveStatus`, dan dialog (Escape/focus).
-- **E2E**: alur landing → belajar, materi, LKPD autosave setelah reload, validasi LKPD, evaluasi → hasil → penilaian guru → 100, dan offline setelah cache.
+- **Unit**: perhitungan skor (batas 0/80/100, pembulatan uraian), integritas konten (10 PG, kunci, klasifikasi desa-kota, 8 glosarium), validasi backup.
+- **Database**: repository Dexie, round-trip export/import, merge vs replace, penolakan file invalid, dan migrasi v1/v3 → v4.
+- **Komponen**: `ClassifyCards`, `SaveStatus`, `Checkbox`, `NumberStepper`, dan dialog (Escape/focus).
+- **E2E**: alur landing → belajar, materi, Media Digital, evaluasi → hasil → penilaian guru → 100, respondif, dan offline setelah cache.
 
 ## Aturan penilaian
 
@@ -166,14 +161,13 @@ npm run build
 `MODUL_AJAR.md` adalah sumber kebenaran konten. Seluruh soal, opsi, kunci, rubrik, dan glosarium disalin ke modul TypeScript statis. Beberapa catatan:
 
 - `ARCHITECTURE.md`, `SPEC.md`, dan `WORKFLOW.md` masih memiliki sisa bagian Supabase. Sesuai keputusan final dan master prompt, implementasi ini **tidak memakai Supabase**.
-- Kunci LKPD 2 mengikuti modul: `1-b, 2-a, 3-c` (teks opsi dipertahankan).
 - Pembahasan PG yang tidak ada di modul diberi label **“Pembahasan tambahan”**.
 - Uraian 1 3 × 3,33 = 9,99; aplikasi memakai rumus `10/3` per perbedaan dengan cap 10 agar maksimum tetap 10.
+- LKPD digital telah dihapus dari aplikasi. Dokumen modul sumber di `docs/` dipertahankan sebagai arsip pembelajaran.
 
 ## Batasan dan pekerjaan belum selesai
 
 - Tidak ada sinkronisasi antarperangkat, akun online, atau dashboard guru terpusat (memang di luar arsitektur).
 - Data dapat hilang jika data situs dihapus; backup manual adalah satu-satunya cara pemulihan.
-- LKPD 3 menyimpan gambar sebagai data URL di IndexedDB (bukan upload cloud); ukuran besar dapat memengaruhi kuota.
 - Penilaian uraian bergantung pada guru yang membuka perangkat yang sama.
 - Fitur fase lanjutan (manajemen kelas, ekspor nilai, upload karya ke storage) tidak termasuk MVP.

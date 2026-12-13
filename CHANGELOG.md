@@ -6,6 +6,17 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/) dan
 
 ## [Unreleased]
 
+### Removed
+
+- Fitur LKPD digital (LKPD 1, 2, 3), termasuk halaman, route, komponen, hook, tipe, dan store `worksheetSubmissions`.
+- Data LKPD lama dihapus saat migrasi Dexie v4. File backup lama tetap dapat diimpor, tetapi isi LKPD diabaikan.
+
+### Changed
+
+- Backup JSON schema v3; file backup v1/v2 tetap diterima dan dinormalisasi.
+- Mode Guru kini berfokus pada penilaian uraian evaluasi.
+- Bottom navigation memakai Media Digital sebagai pengganti LKPD.
+
 ## [1.2.0] - 2026-12-13
 
 Rilis kontrol kustom dan penyempurnaan UI.

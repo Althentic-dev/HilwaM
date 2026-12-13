@@ -16,7 +16,7 @@ import {
   saranaPrasarana,
   tujuanPembelajaran,
 } from '@/content/module'
-import { karyaRubric, presentasiRubric, sikapRubric } from '@/content/rubrics'
+import { presentasiRubric, sikapRubric } from '@/content/rubrics'
 
 const identity: [string, string][] = [
   ['Penyusun', `${moduleInfo.author} (NPM ${moduleInfo.npm})`],
@@ -190,7 +190,6 @@ export function ModuleOverviewPage() {
         </h2>
         <RubricTable title="Rubrik Penilaian Sikap (Profil Pelajar Pancasila)" rows={sikapRubric} />
         <RubricTable title="Rubrik Penilaian Kinerja Presentasi & Gallery Walk" rows={presentasiRubric} />
-        <RubricTable title="Rubrik Penilaian Karya Gambar Pengayaan (LKPD 3)" rows={karyaRubric} />
         <p className="text-[11px] leading-relaxed text-text-muted">
           Rubrik dipakai guru untuk penilaian formatif dan karya pada perangkat yang sama melalui{' '}
           <Link to="/guru" className="font-bold text-primary underline">

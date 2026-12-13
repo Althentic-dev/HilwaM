@@ -8,7 +8,6 @@ export async function deleteAllLocalData(database: LearningAppDatabase = db): Pr
       [
         database.localProfiles,
         database.learningProgress,
-        database.worksheetSubmissions,
         database.assessmentAttempts,
         database.reflections,
         database.appSettings,
@@ -18,7 +17,6 @@ export async function deleteAllLocalData(database: LearningAppDatabase = db): Pr
         await Promise.all([
           database.localProfiles.clear(),
           database.learningProgress.clear(),
-          database.worksheetSubmissions.clear(),
           database.assessmentAttempts.clear(),
           database.reflections.clear(),
           database.appSettings.clear(),

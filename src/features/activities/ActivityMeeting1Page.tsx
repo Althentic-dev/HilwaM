@@ -16,13 +16,13 @@ import { ClassifyCards } from '@/components/learning/ClassifyCards'
 import { DiscoveryStepCard } from '@/components/learning/DiscoveryStepCard'
 import { LessonFooter } from '@/components/learning/LessonFooter'
 import { scenarios } from '@/content/module'
-import { lkpd1 } from '@/content/worksheets'
+import { environmentClassifications, jobClassifications } from '@/content/classification'
 
 const scenario = scenarios[0]
 
 const classifyItems = [
-  ...lkpd1.activityA.items.map((item) => ({ id: item.id, text: item.statement, answer: item.answer })),
-  ...lkpd1.activityB.items.map((item) => ({ id: item.id, text: item.job, answer: item.answer })),
+  ...environmentClassifications.map((item) => ({ id: item.id, text: item.statement, answer: item.answer })),
+  ...jobClassifications.map((item) => ({ id: item.id, text: item.job, answer: item.answer })),
 ]
 
 export function ActivityMeeting1Page() {
@@ -120,12 +120,12 @@ export function ActivityMeeting1Page() {
 
         <DiscoveryStepCard step={4} phase="Data Processing" durationMinutes={12}>
           <p className="text-sm leading-relaxed text-text">
-            Sekarang tuliskan hasil pengelompokanmu di tabel LKPD 1. LKPD menyimpan jawaban otomatis
-            di perangkat ini.
+            Bandingkan hasil pengelompokanmu dengan tabel perbandingan desa-kota pada materi.
+            Catat dua perbedaan lingkungan fisik dan dua perbedaan pekerjaan di buku catatanmu.
           </p>
           <Button asChild className="mt-2" size="sm">
-            <Link to="/lkpd/1">
-              Buka LKPD 1 <AppIcon name="arrow-right" size={15} />
+            <Link to="/materi/perbandingan">
+              Buka tabel perbandingan <AppIcon name="arrow-right" size={15} />
             </Link>
           </Button>
         </DiscoveryStepCard>
@@ -176,7 +176,7 @@ export function ActivityMeeting1Page() {
         </DiscoveryStepCard>
       </ol>
 
-      <LessonFooter contentKey="aktivitas:pertemuan-1" nextTo="/lkpd/1" nextLabel="Kerjakan LKPD 1" />
+      <LessonFooter contentKey="aktivitas:pertemuan-1" nextTo="/materi/interdependensi" nextLabel="Materi interdependensi" />
     </div>
   )
 }

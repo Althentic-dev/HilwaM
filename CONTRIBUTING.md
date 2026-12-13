@@ -56,7 +56,7 @@ npx playwright test tests/e2e/offline.spec.ts
 
 1. Buat issue yang menjelaskan masalah atau usulan.
 2. Buat branch dari `main`.
-3. Commit per batch logis (bukan per file), dengan subjek imperatif, misalnya `fix(lkpd): keep submitted status after autosave`.
+3. Commit per batch logis (bukan per file), dengan subjek imperatif, misalnya `fix(evaluasi): keep submitted status after autosave`.
 4. Setiap commit diakhiri baris kosong lalu:
 
    ```text

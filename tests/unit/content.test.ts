@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { multipleChoiceQuestions, essayQuestions } from '@/content/assessment'
-import { lkpd1, lkpd2, lkpd3 } from '@/content/worksheets'
+import { environmentClassifications, jobClassifications } from '@/content/classification'
 import { aspekPerbandingan } from '@/content/lessons'
 import { glossary } from '@/content/glossary'
 
@@ -25,27 +25,14 @@ describe('konten evaluasi', () => {
   })
 })
 
-describe('konten LKPD', () => {
-  it('LKPD 1 memiliki 5 ciri lingkungan dan 5 pekerjaan dengan kunci modul', () => {
-    expect(lkpd1.activityA.items.map((item) => item.answer)).toEqual([
+describe('konten klasifikasi desa-kota', () => {
+  it('memiliki 5 ciri lingkungan dan 5 pekerjaan dengan kunci modul', () => {
+    expect(environmentClassifications.map((item) => item.answer)).toEqual([
       'desa', 'kota', 'kota', 'desa', 'desa',
     ])
-    expect(lkpd1.activityB.items.map((item) => item.answer)).toEqual([
+    expect(jobClassifications.map((item) => item.answer)).toEqual([
       'desa', 'kota', 'desa', 'kota', 'desa',
     ])
-    expect(lkpd1.activityC.questions).toHaveLength(2)
-  })
-
-  it('LKPD 2 memiliki studi kasus, 3 pasangan, dan 3 kesimpulan', () => {
-    expect(lkpd2.caseStudy).toContain('Kota Permata')
-    expect(lkpd2.activityA.questions).toHaveLength(2)
-    expect(lkpd2.activityB.pairs.map((pair) => pair.rightKey)).toEqual(['b', 'a', 'c'])
-    expect(lkpd2.activityC.conclusions).toHaveLength(3)
-  })
-
-  it('LKPD 3 menyediakan instruksi pengayaan', () => {
-    expect(lkpd3.subtitle).toBe('Pengayaan')
-    expect(lkpd3.instruction.length).toBeGreaterThan(20)
   })
 })
 
