@@ -6,6 +6,20 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/) dan
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-13
+
+Rilis stabil pertama aplikasi pembelajaran Petualangan Interaksi Sosial.
+
+### Added
+
+- Dokumentasi komunitas dan tata kelola: `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SUPPORT.md`, `SECURITY.md`, `CHANGELOG.md`, dan `.github/CODEOWNERS`.
+- `LICENSE` All Rights Reserved dan `.gitattributes` untuk normalisasi line ending.
+- `AGENTS.md` sebagai panduan sesi pengembangan berikutnya.
+
+### Changed
+
+- Versi proyek dinaikkan dari `0.1.0` menjadi `1.0.0` dan ditampilkan di halaman Pengaturan.
+
 ## [0.1.0] - 2026-12-13
 
 Rilis MVP awal.
