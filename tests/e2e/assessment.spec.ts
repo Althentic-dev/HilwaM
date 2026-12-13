@@ -30,7 +30,8 @@ test('menyelesaikan evaluasi, lalu guru menilai uraian hingga nilai 100', async 
 
   const essay1Checkboxes = page.getByRole('checkbox')
   for (let index = 0; index < 3; index += 1) {
-    await essay1Checkboxes.nth(index).check()
+    await essay1Checkboxes.nth(index).click()
+    await expect(essay1Checkboxes.nth(index)).toHaveAttribute('aria-checked', 'true')
   }
 
   await page.getByRole('combobox', { name: 'Penjelasan logis' }).click()
