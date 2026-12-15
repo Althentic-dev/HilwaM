@@ -1,14 +1,33 @@
 import { test, expect } from '@playwright/test'
 
 test.describe('alur belajar', () => {
-  test('landing page membuka peta perjalanan belajar', async ({ page }) => {
+  test('halaman awal menampilkan menu utama, menyimpan nama, dan memulai petualangan', async ({ page }) => {
     await page.goto('/HilwaM/')
-    await expect(
-      page.getByRole('heading', { name: 'Petualangan Interaksi Sosial', level: 1 }),
-    ).toBeVisible()
-    await page.getByRole('link', { name: /mulai petualangan/i }).click()
+
+    const menu = page.getByRole('navigation', { name: 'Menu utama' })
+    await expect(menu).toBeVisible()
+    for (const label of [
+      'Beranda',
+      'Materi',
+      'Petualangan Game',
+      'Kuis Tantangan',
+      'Koleksi Bintang',
+      'Sertifikat',
+    ]) {
+      await expect(menu.getByRole('link', { name: label })).toBeVisible()
+    }
+
+    const nameInput = page.getByLabel('Nama petualang')
+    await expect(nameInput).toHaveValue('Siswa')
+    await nameInput.fill('Dika')
+    await expect(page.getByText('Tersimpan di perangkat ini', { exact: true })).toBeVisible()
+
+    await page.reload()
+    await expect(page.getByLabel('Nama petualang')).toHaveValue('Dika')
+
+    await page.getByRole('button', { name: /mulai petualangan/i }).click()
     await expect(page).toHaveURL(/#\/belajar/)
-    await expect(page.getByRole('heading', { name: /halo, siswa/i })).toBeVisible()
+    await expect(page.getByRole('heading', { name: /halo, dika/i })).toBeVisible()
     await expect(page.getByText(/progres keseluruhan/i)).toBeVisible()
   })
 
